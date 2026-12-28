@@ -252,5 +252,16 @@ const translations = {
   "添加家人 →": ["新增家人 →", "Add a family member →", "家族を追加する →"],
   "同一时间有两种药怎么办？": ["同一時間有兩種藥怎麼辦？", "What about two medications at the same time?", "同じ時刻に薬が2種類ある場合は？"],
   "同一个人、同一时间的两种药，在 App 里可以选同一行。能否放在一起要看各自的储存要求。没有空行时，也可以选「仅 APP」提醒。": ["同一個人、同一時間的兩種藥，在 App 裡可以選同一列。能否放在一起要看各自的儲存要求。沒有空列時，也可以選「僅 APP」提醒。", "The app lets you assign both to one row for the same person and time. Check each medication’s storage requirements before placing them together. If all rows are taken, use app-only reminders.", "同じ人、同じ時刻の薬はアプリで同じ段を選べます。一緒に入れられるかは各薬の保管条件を確認してください。空きがないときは「アプリのみ」も選べます。"],
-  "确认键两侧都有扬声器孔。我们计划提供内置真人语音，也可以录下家人的声音。": ["確認鍵兩側都有揚聲器孔。我們計畫提供內建真人語音，也能錄下家人的聲音。", "Speaker grilles flank the confirm button. We plan to offer prerecorded voices and the option to record a family member’s voice.", "確認ボタンの左右にスピーカー穴があります。人の声による案内と、ご家族の声を録音する機能を予定しています。"]
+  "确认键两侧都有扬声器孔。我们计划提供内置真人语音，也可以录下家人的声音。": ["確認鍵兩側都有揚聲器孔。我們計畫提供內建真人語音，也能錄下家人的聲音。", "Speaker grilles flank the confirm button. We plan to offer prerecorded voices and the option to record a family member’s voice.", "確認ボタンの左右にスピーカー穴があります。人の声による案内と、ご家族の声を録音する機能を予定しています。"],
+  "申请测试": ["申請測試", "Request beta", "テスト申請"],
+  "加入测试": ["加入測試", "Join beta", "テスト参加"],
+  "试用简记药箱": ["試用簡記藥箱", "Try JianjiBox on iPhone", "JianjiBoxを試す"],
+  "在 iPhone 上安装 Apple 的 TestFlight，然后打开简记药箱的邀请链接，接受邀请并安装测试版。": ["在 iPhone 上安裝 Apple 的 TestFlight，再開啟簡記藥箱的邀請連結，接受邀請並安裝測試版。", "Install Apple’s TestFlight on your iPhone. Then open the JianjiBox invitation, accept it and install the beta.", "iPhoneにAppleのTestFlightをインストールし、JianjiBoxの招待リンクを開きます。招待を承認してベータ版をインストールしてください。"],
+  "安装 TestFlight ↗": ["安裝 TestFlight ↗", "Get TestFlight ↗", "TestFlightを入手 ↗"],
+  "加入简记药箱测试 ↗": ["加入簡記藥箱測試 ↗", "Join the beta ↗", "テストに参加 ↗"],
+  "发送邮件申请邀请。收到邀请后，在 iPhone 上安装 TestFlight，打开邀请邮件中的链接即可加入。": ["寄送電子郵件申請邀請。收到邀請後，在 iPhone 上安裝 TestFlight，開啟邀請信中的連結即可加入。", "Request an invitation by email. If you receive one, install TestFlight on your iPhone and open the link in the invitation email.", "メールで招待を申請できます。招待が届いたらiPhoneにTestFlightをインストールし、招待メールのリンクを開いてください。"],
+  "邮件申请邀请": ["寄信申請邀請", "Request an invite", "メールで申請"],
+  "我想参加简记药箱的 TestFlight 测试。": ["我想參加簡記藥箱的 TestFlight 測試。", "I’d like to join the JianjiBox TestFlight beta.", "JianjiBoxのTestFlightテストに参加を希望します。"],
+  "请勿在申请邮件中填写用药信息。": ["請勿在申請信中填寫用藥資訊。", "Please leave medication details out of your email.", "服薬情報はメールに記載しないでください。"],
+  "名额与版本状态以 TestFlight 显示为准。": ["名額與版本狀態以 TestFlight 顯示為準。", "Check TestFlight for availability.", "募集状況はTestFlightでご確認ください。"]
 };

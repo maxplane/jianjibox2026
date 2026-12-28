@@ -2,8 +2,37 @@ const one = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 // Enable only after the public listing is available.
 const appStore = { available: false, url: 'https://apps.apple.com/app/id6800207752' };
+// Only an external group's public URL belongs here, never a personal invitation.
+const testFlightInvite = '';
+function showBeta() {
+  const open = /^https:\/\/testflight\.apple\.com\/join\/[a-zA-Z0-9]+$/.test(testFlightInvite);
+  const heading = one('#download h2');
+  const action = one('#download .solid');
+  const install = one('#download .link');
+  const email = 'jianjibox@outlook.com';
+  const message = t('我想参加简记药箱的 TestFlight 测试。');
+  one('.get-app strong').textContent = t(open ? '加入测试' : '申请测试');
+  one('.get-app span').textContent = 'TestFlight';
+  one('.get-app').href = open ? testFlightInvite : '#download';
+  heading.textContent = t('试用简记药箱');
+  heading.nextElementSibling.textContent = t(open
+    ? '在 iPhone 上安装 Apple 的 TestFlight，然后打开简记药箱的邀请链接，接受邀请并安装测试版。'
+    : '发送邮件申请邀请。收到邀请后，在 iPhone 上安装 TestFlight，打开邀请邮件中的链接即可加入。');
+  let note = one('#download small');
+  if (!note) {
+    note = document.createElement('small');
+    heading.parentElement.append(note);
+  }
+  note.textContent = open ? t('名额与版本状态以 TestFlight 显示为准。')
+    : email + ' · ' + t('请勿在申请邮件中填写用药信息。');
+  action.textContent = t(open ? '加入简记药箱测试 ↗' : '邮件申请邀请');
+  action.href = open ? testFlightInvite : 'mailto:' + email + '?subject=' +
+    encodeURIComponent('JianjiBox TestFlight') + '&body=' + encodeURIComponent(message);
+  install.textContent = t('安装 TestFlight ↗');
+  install.href = 'https://apps.apple.com/app/testflight/id899247664';
+}
 function updateDownload() {
-  if (!appStore.available) return;
+  if (!appStore.available) return showBeta();
   const download = one('.get-app');
   download.href = appStore.url;
   download.querySelector('span').textContent = 'App Store ↗';
