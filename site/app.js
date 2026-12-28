@@ -3,7 +3,7 @@ const all = s => [...document.querySelectorAll(s)];
 // Enable only after the public listing is available.
 const appStore = { available: false, url: 'https://apps.apple.com/app/id6800207752' };
 // Only an external group's public URL belongs here, never a personal invitation.
-const testFlightInvite = '';
+const testFlightInvite = 'https://testflight.apple.com/join/N8u9ytDf';
 function showBeta() {
   const open = /^https:\/\/testflight\.apple\.com\/join\/[a-zA-Z0-9]+$/.test(testFlightInvite);
   const heading = one('#download h2');
