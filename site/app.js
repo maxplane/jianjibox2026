@@ -134,20 +134,23 @@ if (one('.device')) {
   });
   render();
 }
-if (one('.grid')) {
-  const grid = one('.grid');
-  grid.innerHTML = [...'一二三四五六日'].map(d=>'<span>周'+d+'</span>').join('')+'<i></i>'.repeat(28);
-  const cell = grid.querySelectorAll('i')[9];
-  cell.className='lit';
+const demo = one('.demo-box');
+if (demo) {
+  const key = one('.confirm-key');
   const modes = all('[data-mode]');
-  modes.forEach((button,i)=>button.onclick=()=>{
-    modes.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-    cell.style.setProperty('--led',['#79dfac','#ffab51','#ff5448'][i]);
-    one('#light-note').textContent=[
-      '绿灯亮起，对应的用药时间到了。',
-      '橙灯亮起，手机已打卡，等待最后确认。',
-      '红灯亮起，提醒已超时。先核对用药记录。'
-    ][i];
+  function showLight(mode, message) {
+    demo.dataset.light = mode;
+    key.disabled = mode === 'off';
+    modes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.mode === mode)));
+    one('#light-note').textContent = message;
+  }
+  modes.forEach(button => button.onclick = () => {
+    const mode = button.dataset.mode;
+    showLight(mode, [
+      '绿灯闪烁，提醒你查看 D4 药格。',
+      '橙灯闪烁，手机已打卡，等待确认。',
+      '红灯闪烁，提醒已超时。请先核对用药记录。'
+    ][mode]);
   });
-  modes[0].click();
+  key.onclick = () => showLight('off', '模拟确认完成，灯光已熄灭。选择上方状态可再次体验。');
 }
