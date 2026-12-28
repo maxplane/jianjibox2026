@@ -1,5 +1,16 @@
 const one = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
+// Enable only after the public listing is available.
+const appStore = { available: false, url: 'https://apps.apple.com/app/id6800207752' };
+if (appStore.available) {
+  const download = one('.get-app');
+  download.href = appStore.url;
+  download.querySelector('span').textContent = 'App Store ↗';
+  one('#download h2 + p').textContent = '在 iPhone 上打开 App Store，下载简记药箱。';
+  const link = one('#download .solid');
+  link.href = appStore.url;
+  link.textContent = '前往 App Store ↗';
+}
 const menu = one('#menu');
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -44,7 +55,7 @@ if (one('.device')) {
     start.nodeValue = finished() ? '重新体验' : state.some(Boolean) ? '继续体验' : initialLabel;
     tabs.forEach((el,i) => el.setAttribute('aria-pressed', String(i===panel)));
     const title = ['早上好！','家庭药箱','打卡记录','设置'][panel];
-    const subtitle = ['给忙碌的一天，留一点从容。','今日余量 · 示例批次','今天 · 演示记录','仅调整网页预览'][panel];
+    const subtitle = ['今天的用药安排','今日余量 · 示例批次','今天 · 演示记录','仅调整网页预览'][panel];
     let html = '<div class="hello">'+title+'</div><p class="quote">'+subtitle+'</p>';
 
     if (panel===0 || panel===2) {
@@ -138,7 +149,70 @@ const demo = one('.demo-box');
 if (demo) {
   const key = one('.confirm-key');
   const modes = all('[data-mode]');
+  const soundButtons = all('.listen,.grille');
+  const renderBox = one('.render-box');
+  let context, tone, timer, remaining = 0;
+  function setSound(on) {
+    soundButtons.forEach(button => button.setAttribute('aria-pressed', String(on)));
+    const label = on ? '停止试听' : '试听蜂鸣';
+    one('.listen').textContent = label;
+    one('.grille').setAttribute('aria-label', label);
+  }
+  function silence() {
+    remaining = 0;
+    clearInterval(timer);
+    if (tone) tone.stop();
+    tone = null;
+    setSound(false);
+  }
+  function beep() {
+    if (!remaining || document.hidden || demo.dataset.light === 'off') return;
+    // Use one timer for the preview. Seeking the CSS animation can itself
+    // emit an iteration event, so never trigger a beep from that event.
+    for (const light of renderBox.getAnimations({subtree:true})) {
+      if (light.animationName === 'led') light.currentTime = 0;
+    }
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const now = context.currentTime;
+    oscillator.frequency.value = 1040;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(.055, now + .01);
+    gain.gain.linearRampToValueAtTime(0, now + .18);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+      if (tone === oscillator && remaining === 0) silence();
+    };
+    tone = oscillator;
+    oscillator.start();
+    oscillator.stop(now + .19);
+    remaining--;
+  }
+  soundButtons.forEach(button => button.onclick = async () => {
+    if (remaining || tone) return silence();
+    if (demo.dataset.light === 'off') modes[0].click();
+    try {
+      context ??= new AudioContext();
+      remaining = 5;
+      setSound(true);
+      await context.resume();
+      if (!remaining) return;
+      timer = setInterval(beep, 1000);
+      beep();
+    } catch {
+      silence();
+      one('#light-note').textContent = '浏览器无法播放声音，仍可查看灯光演示。';
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
+  window.addEventListener('pagehide', silence);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) silence();
+  }).observe(demo);
   function showLight(mode, message) {
+    if (mode === 'off') silence();
     demo.dataset.light = mode;
     key.disabled = mode === 'off';
     modes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.mode === mode)));
