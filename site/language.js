@@ -8,6 +8,10 @@ function matchLocale(tag) {
   if (/^en($|-)/i.test(tag)) return 'en';
 }
 function preferredLanguage() {
+  const linked = document.getElementById(location.hash.slice(1))?.closest('.doc-copy > [lang]');
+  if (linked) return linked.lang;
+  const policy = location.hash.match(/^#policy-(zh-Hans|zh-Hant|ja|en)-\d+$/);
+  if (policy) return policy[1];
   const requested = new URL(location.href).searchParams.get('lang');
   if (locales.includes(requested)) return requested;
   try {
@@ -27,11 +31,12 @@ while (walker.nextNode()) {
   const node = walker.currentNode;
   const original = node.data;
   const key = original.trim();
-  if (!translations[key] || node.parentElement.closest('select,script,style')) continue;
+  if (!translations[key] || node.parentElement.closest('select,script,style,.doc-copy')) continue;
   localize.push(() => { node.data = original.replace(key,t(key)); });
 }
 for (const attr of ['aria-label','alt','title','content']) {
   for (const el of document.querySelectorAll('['+attr+']')) {
+    if (el.closest('.doc-copy')) continue;
     const key = el.getAttribute(attr);
     if (translations[key]) localize.push(() => el.setAttribute(attr,t(key)));
   }

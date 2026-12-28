@@ -244,3 +244,15 @@ if (demo) {
   });
   key.onclick = () => showLight('off', '模拟确认完成，灯光已熄灭。选择上方状态可再次体验。');
 }
+
+const example = one('.example');
+if (example) {
+  const choices = all('.example button[data-people]');
+  for (const button of choices) {
+    button.onclick = () => {
+      example.dataset.people = button.dataset.people;
+      choices.forEach(el => el.setAttribute('aria-pressed', String(el === button)));
+      all('.example p').forEach((el, i) => el.hidden = i !== choices.indexOf(button));
+    };
+  }
+}
