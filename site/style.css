@@ -24,10 +24,10 @@ header{position:relative;z-index:5}
 .brand{font-size:23px;letter-spacing:-.04em;font-weight:680;gap:9px;white-space:nowrap}
 .brand img{width:44px;height:44px}
 nav{gap:clamp(26px,3.3vw,60px);font-size:15px;font-weight:500}
-nav a{position:relative;padding:10px 0}
-nav a:after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;border-radius:2px;background:currentColor;transform:translateX(-50%);transition:width .25s}
-nav a:hover:after,nav a[aria-current]:after{width:20px}
-nav a[aria-current]{font-weight:650}
+#nav a{border-radius:999px;padding:9px clamp(9px,1vw,16px);margin-inline:clamp(-16px,-1vw,-9px);transition:background-color .2s}
+#nav a:hover{background:rgba(128,128,128,.12)}
+#nav a[aria-current="page"]{font-weight:650;color:var(--ink);background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px #19283012,0 2px 7px #19283012}
+@media(min-width:761px) and (max-width:1020px){#nav a{padding-inline:6px;margin-inline:-6px}}
 .soft:hover,.scenes button:hover{background:#ffffff75}
 #menu{display:none}
 [data-scene=forest]{--scene:url(forest.jpg);--sun:#518369}
@@ -191,9 +191,8 @@ nav{gap:19px;font-size:14px}
 #menu .ico{width:24px;height:24px}
 nav{display:none;position:absolute;top:64px;left:5%;right:5%;padding:12px 24px;border-radius:20px;box-shadow:0 14px 30px #08152120;background:var(--paper);color:var(--ink)}
 nav.open{display:grid;gap:0}
-nav a{padding:13px 0;font-size:16px}
-nav a[aria-current]{color:var(--accent)}
-nav a:after{display:none}
+#nav a{padding:11px 16px;margin:2px -16px;font-size:16px}
+#nav a[aria-current="page"]{background:#1928300c;box-shadow:none}
 .brand{gap:6px;font-size:19px}
 .brand img{width:34px;height:34px}
 .stage{height:auto;display:flex;flex-direction:column;padding:112px 0 42px;text-align:center}
