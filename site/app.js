@@ -2,15 +2,18 @@ const one = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 // Enable only after the public listing is available.
 const appStore = { available: false, url: 'https://apps.apple.com/app/id6800207752' };
-if (appStore.available) {
+function updateDownload() {
+  if (!appStore.available) return;
   const download = one('.get-app');
   download.href = appStore.url;
   download.querySelector('span').textContent = 'App Store ↗';
-  one('#download h2 + p').textContent = '在 iPhone 上打开 App Store，下载简记药箱。';
+  one('#download h2 + p').textContent = t('在 iPhone 上打开 App Store，下载简记药箱。');
   const link = one('#download .solid');
   link.href = appStore.url;
-  link.textContent = '前往 App Store ↗';
+  link.textContent = t('前往 App Store ↗');
 }
+updateDownload();
+window.addEventListener('site-language', updateDownload);
 const menu = one('#menu');
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
@@ -45,38 +48,38 @@ if (one('.device')) {
   const shade = one('.shade'), content = one('.phone-content');
   const tabs = all('[data-panel]');
   const pill = i => '<span class="pill p' + i + '" aria-hidden="true"></span>';
-  const reset = '<button class="setting" data-reset>重置演示</button>';
-  const note = text => '<p class="note">'+text+'</p>';
+  const reset = () => '<button class="setting" data-reset>'+t('重置演示')+'</button>';
+  const note = text => '<p class="note">'+t(text)+'</p>';
   const start = one('#try').lastChild;
-  const initialLabel = start.nodeValue;
+  const initialLabel = document.body.classList.contains('index') ? '体验打卡' : '试试打卡';
   const complete = i => ['已打卡','已跳过'].includes(state[i]);
   const finished = () => state.every((_, i) => complete(i));
   function render() {
-    start.nodeValue = finished() ? '重新体验' : state.some(Boolean) ? '继续体验' : initialLabel;
+    start.nodeValue = t(finished() ? '重新体验' : state.some(Boolean) ? '继续体验' : initialLabel);
     tabs.forEach((el,i) => el.setAttribute('aria-pressed', String(i===panel)));
     const title = ['早上好！','家庭药箱','打卡记录','设置'][panel];
     const subtitle = ['今天的用药安排','今日余量 · 示例批次','今天 · 演示记录','仅调整网页预览'][panel];
-    let html = '<div class="hello">'+title+'</div><p class="quote">'+subtitle+'</p>';
+    let html = '<div class="hello">'+t(title)+'</div><p class="quote">'+t(subtitle)+'</p>';
 
     if (panel===0 || panel===2) {
       const rows = items.map(([time,name,dose,when],i) => {
         if (complete(i) !== (panel===2)) return '';
         const label = state[i] || '打卡';
-        const summary = pill(i)+'<div><b>'+name+'</b><small>'+dose+' · '+when+'</small></div>';
-        return '<div class="time">'+time+'</div>'+(panel===0 ?
-          '<button class="dose" data-dose="'+i+'">'+summary+'<span class="action">'+label+'</span></button>' :
-          '<div class="dose">'+summary+'<strong class="action '+(label==='已打卡'?'done':'')+'">'+label+'</strong></div>');
+        const summary = pill(i)+'<div><b>'+t(name)+'</b><small>'+t(dose)+' · '+t(when)+'</small></div>';
+        return '<div class="time">'+t(time)+'</div>'+(panel===0 ?
+          '<button class="dose" data-dose="'+i+'">'+summary+'<span class="action">'+t(label)+'</span></button>' :
+          '<div class="dose">'+summary+'<strong class="action '+(label==='已打卡'?'done':'')+'">'+t(label)+'</strong></div>');
       }).join('');
       html += rows || note(panel===2?'暂无记录，回到「今日」试试打卡。':'今天的提醒都已处理。');
-      if (panel===0 && state.some((_,i)=>complete(i))) html += '<button class="setting" data-history>查看打卡记录 →</button>';
-      if (!rows || (panel===2 && rows)) html += reset;
+      if (panel===0 && state.some((_,i)=>complete(i))) html += '<button class="setting" data-history>'+t('查看打卡记录 →')+'</button>';
+      if (!rows || (panel===2 && rows)) html += reset();
     } else if (panel===1) {
       html += items.map(([,name,dose,,qty],i) =>
-        '<div class="dose">'+pill(i)+'<div><b>'+name+'</b><small>批次 1</small></div><b style="margin-left:auto">'+
-        (qty-Number(state[i]==='已打卡'))+dose.slice(1)+'</b></div>').join('<br>')+note('完成打卡后，余量随之更新。');
+        '<div class="dose">'+pill(i)+'<div><b>'+t(name)+'</b><small>'+t('批次 1')+'</small></div><b style="margin-left:auto">'+
+        (qty-Number(state[i]==='已打卡'))+(locale==='ja'?'':' ')+t(dose.slice(2))+'</b></div>').join('<br>')+note('完成打卡后，余量随之更新。');
     } else {
-      html += '<button class="setting" data-size>大字模式 · '+(content.classList.contains('big')?'开':'关')+'</button>'+
-        '<button class="setting" data-switch>切换背景主题</button>'+reset;
+      html += '<button class="setting" data-size>'+t('大字模式')+' · '+(content.classList.contains('big')?t('开'):t('关'))+'</button>'+
+        '<button class="setting" data-switch>'+t('切换背景主题')+'</button>'+reset();
     }
     content.innerHTML = html;
     content.scrollTop = 0;
@@ -86,8 +89,8 @@ if (one('.device')) {
     selected = index;
     shade.hidden = false;
     content.inert = one('.dock').inert = true;
-    one('.sheet').innerHTML = '<b>确认打卡</b>'+items[index][1]+' · '+items[index][2]+
-      '<button data-action="已打卡">打卡</button><button data-action="稍后">稍后提醒</button><button data-action="已跳过">跳过</button><button data-close>取消</button><small>网页演示 · 不会发送真实提醒</small>';
+    one('.sheet').innerHTML = '<b>'+t('确认打卡')+'</b>'+t(items[index][1])+' · '+items[index][2]+
+      '<button data-action="已打卡">'+t('打卡')+'</button><button data-action="稍后">'+t('稍后提醒')+'</button><button data-action="已跳过">'+t('跳过')+'</button><button data-close>'+t('取消')+'</button><small>'+t('网页演示 · 不会发送真实提醒')+'</small>';
     one('.device').scrollIntoView({block:'nearest'});
     one('[data-action]').focus({preventScroll:true});
   }
@@ -123,7 +126,7 @@ if (one('.device')) {
     if ('switch' in d) setScene(({morning:'forest',forest:'night',night:'morning'})[document.body.dataset.scene]);
     render();
     if ('action' in d) {
-      const label = d.action==='稍后'?'已选择稍后提醒':d.action+' · 已写入演示记录';
+      const label = d.action==='稍后'?t('已选择稍后提醒'):t(d.action)+' · '+t('已写入演示记录');
       const el = document.createElement('div');
       el.className='feedback';
       el.setAttribute('role','status');
@@ -143,6 +146,10 @@ if (one('.device')) {
       }
     }
   });
+  window.addEventListener('site-language', () => {
+    if (!shade.hidden) closeSheet();
+    render();
+  });
   render();
 }
 const demo = one('.demo-box');
@@ -154,7 +161,7 @@ if (demo) {
   let context, tone, timer, remaining = 0;
   function setSound(on) {
     soundButtons.forEach(button => button.setAttribute('aria-pressed', String(on)));
-    const label = on ? '停止试听' : '试听蜂鸣';
+    const label = t(on ? '停止试听' : '试听蜂鸣');
     one('.listen').textContent = label;
     one('.grille').setAttribute('aria-label', label);
   }
@@ -203,7 +210,7 @@ if (demo) {
       beep();
     } catch {
       silence();
-      one('#light-note').textContent = '浏览器无法播放声音，仍可查看灯光演示。';
+      setNote('浏览器无法播放声音，仍可查看灯光演示。');
     }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
@@ -211,12 +218,21 @@ if (demo) {
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) silence();
   }).observe(demo);
+  let lastNote = '绿灯闪烁，提醒你查看 D4 药格。';
+  function setNote(message) {
+    lastNote = message;
+    one('#light-note').textContent = t(message);
+  }
+  window.addEventListener('site-language', () => {
+    setSound(Boolean(remaining || tone));
+    setNote(lastNote);
+  });
   function showLight(mode, message) {
     if (mode === 'off') silence();
     demo.dataset.light = mode;
     key.disabled = mode === 'off';
     modes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.mode === mode)));
-    one('#light-note').textContent = message;
+    setNote(message);
   }
   modes.forEach(button => button.onclick = () => {
     const mode = button.dataset.mode;
