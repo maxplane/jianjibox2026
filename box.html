@@ -3,10 +3,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>实体药盒 · 简记药箱 JianjiBox</title><meta name="description" content="了解四行七列的药盒概念设计、独立取出的药格和断网提醒。"><link rel="canonical" href="https://jianjibox.com/box.html">
 <meta property="og:title" content="实体药盒 · 简记药箱 JianjiBox"><meta property="og:description" content="了解四行七列的药盒概念设计、独立取出的药格和断网提醒。"><meta property="og:image" content="https://jianjibox.com/site/box.jpg"><meta property="og:url" content="https://jianjibox.com/box.html">
-<link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=7"><script src="site/strings.js?v=7" defer></script><script src="site/language.js?v=7" defer></script><script src="site/app.js?v=7" defer></script>
+<link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=8"><script src="site/strings.js?v=8" defer></script><script src="site/language.js?v=8" defer></script><script src="site/app.js?v=8" defer></script>
 </head>
-<body class="box" data-scene="morning"><a class="skip" href="#main">跳至正文</a>
-<header><div class="wrap top"><a href="index.html" class="brand"><img src="site/mark.png" width="42" height="42" alt="">简记药箱</a><nav id="nav" aria-label="主导航"><a href="index.html">首页</a><a href="features.html">功能介绍</a><a href="box.html" aria-current="page">实体药盒</a><a href="story.html">设计理念</a><a href="help.html">用户手册</a></nav><label class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><span aria-hidden="true"></span><select id="language" aria-label="选择语言"><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label><a class="get-app" href="#download"><strong>下载 App</strong><span>暂未上架</span></a><button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
+<body class="box" data-scene="forest"><a class="skip" href="#main">跳至正文</a>
+<header><div class="wrap top"><a href="index.html" class="brand"><img src="site/mark.png" width="42" height="42" alt="">简记药箱</a><nav id="nav" aria-label="主导航"><a href="index.html">首页</a><a href="features.html">功能介绍</a><a href="box.html" aria-current="page">实体药盒</a><a href="story.html">设计理念</a><a href="#qa">答疑</a><a href="help.html">用户手册</a></nav><label class="theme-control">
+<span aria-hidden="true" class="theme-symbol"></span>
+<select id="theme" aria-label="网页主题">
+<option value="auto">自动</option><option value="forest">森林</option><option value="night">星空</option>
+</select></label><label class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><span aria-hidden="true"></span><select id="language" aria-label="选择语言"><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label><a class="get-app" href="#download"><strong>下载 App</strong><span>暂未上架</span></a><button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
 <main id="main">
 <section class="wrap duo first reverse"><figure class="demo-box" data-light="0">
 <div class="render-box"><img width="1448" height="1086" loading="eager" src="site/box.jpg" alt="矩形药盒，七列四行，前方是宽幅确认键">
@@ -16,16 +20,22 @@
 <button data-mode="0" aria-pressed="true">到点打卡</button>
 <button data-mode="1" aria-pressed="false">等待确认</button>
 <button data-mode="2" aria-pressed="false">已超时</button>
-</div><p id="light-note" aria-live="polite">绿灯闪烁，提醒你查看 D4 药格。</p></figure><div><p class="tag">实体药盒 · 概念设计</p><h1>一周的药，<br>每天一列</h1><p>药盒还在设计阶段。图中是四行七列的概念效果图。</p>
-<p>从左到右，A 到 G 对应周一到周日。四行可以按时间或家人分配。图中亮起的 D4 是周四的第 4 格。</p>
-<p>绿色提醒查看药格，橙色表示等待确认，红色表示已超时。核对药名和用量，完成用药后按下「确认」。</p>
-<a href="#structure" class="link">查看结构与材料 →</a></div></section>
-<section class="wrap planner" id="planner">
-<div class="instructions"><p class="tag">排药示例</p><h2>一天两次，怎么放？</h2><p>在「用药计划」里选好用药人和药品，添加两个提醒时间。选择「实体药盒」，为每个时间选一行，保存后按计划核对药格。</p>
-<div class="guide-links"><a href="help.html#s3">设置用药时间 →</a><a href="help.html#s9">添加家人 →</a></div></div>
-<div class="example" data-people="1">
-<div class="modes" role="group" aria-label="排药示例"><button data-people="1" aria-pressed="true">一人早晚两次</button><button data-people="2" aria-pressed="false">两人共用</button></div>
-<table aria-label="排药示例"><thead><tr><td></td><th scope="col"><b>A</b><span>周一</span></th><th scope="col"><b>B</b><span>周二</span></th><th scope="col"><b>C</b><span>周三</span></th><th scope="col"><b>D</b><span>周四</span></th><th scope="col"><b>E</b><span>周五</span></th><th scope="col"><b>F</b><span>周六</span></th><th scope="col"><b>G</b><span>周日</span></th></tr></thead><tbody><tr><th scope="row"><span>第 1 行</span><strong>我</strong><time>08:00</time></th><td><span>A1</span></td><td><span>B1</span></td><td><span>C1</span></td><td><span>D1</span></td><td><span>E1</span></td><td><span>F1</span></td><td><span>G1</span></td></tr><tr><th scope="row"><span>第 2 行</span><strong>我</strong><time>20:00</time></th><td><span>A2</span></td><td><span>B2</span></td><td><span>C2</span></td><td><span>D2</span></td><td><span>E2</span></td><td><span>F2</span></td><td><span>G2</span></td></tr><tr><th scope="row"><span>第 3 行</span><strong>家人</strong><time>08:00</time><em>空闲</em></th><td><span>A3</span></td><td><span>B3</span></td><td><span>C3</span></td><td><span>D3</span></td><td><span>E3</span></td><td><span>F3</span></td><td><span>G3</span></td></tr><tr><th scope="row"><span>第 4 行</span><strong>家人</strong><time>20:00</time><em>空闲</em></th><td><span>A4</span></td><td><span>B4</span></td><td><span>C4</span></td><td><span>D4</span></td><td><span>E4</span></td><td><span>F4</span></td><td><span>G4</span></td></tr></tbody></table><div aria-live="polite"><p>早上 8 点放第 1 行，晚上 8 点放第 2 行。比如周四，早上看 D1，晚上看 D2。</p><p hidden>前两行给自己，后两行给家人。比如妈妈的晚间用药排在第 4 行，周四晚上就看 D4。一台药盒一次只能绑定一部手机。</p></div></div></section>
+</div><p id="light-note" aria-live="polite">绿灯闪烁，提醒你查看 D4 药格。</p></figure><div><p class="tag">实体药盒 · 概念设计</p><h1>一周的药，<br>一格一格拿</h1><p>药盒还在设计阶段。图中是四行七列的概念效果图。</p>
+<p>七列对应一周，四行按时间或家人分配。每格都有自己的灯和透明翻盖，拿一格就能带到手边。</p>
+<p>图中 D4 亮起，指向周四第 4 格。试试切换灯色，再按下正面的确认键。</p>
+<a href="#angles" class="link">看更多细节 →</a></div></section>
+<section class="wrap duo angles" id="angles">
+<figure><div class="angle-image" role="img" aria-label="侧面可见托盘下方的折叠支架"></div><figcaption>实体药盒 · 概念设计</figcaption></figure>
+<div><h2>从侧面到指尖</h2>
+<div class="modes" role="group" aria-label="查看药盒细节">
+<button data-angle="0" aria-pressed="true">侧面支架</button>
+<button data-angle="1" aria-pressed="false">透明翻盖</button>
+<button data-angle="2" aria-pressed="false">确认键</button></div>
+<div class="angle-copy" aria-live="polite">
+<p>分药时放平，取药时支起。托盘朝向你，后排的格子也看得清。</p>
+<p hidden>先透过盖子看一眼。捏住宽边，拿起整格，再轻轻掀开小盖。</p>
+<p hidden>正面只有一个宽大的确认键。手指容易找到，灯光也能提示当前状态。</p></div>
+<a class="link" href="#structure">查看结构与材料 →</a></div></section>
 <section class="wrap details-tour" id="structure">
 <div class="layers">
 <figure><img width="1122" height="1402" loading="lazy" src="site/layers.jpg" alt="药盒分层结构概念图"><figcaption>实体药盒 · 概念设计</figcaption></figure>
@@ -41,13 +51,12 @@
 </div></div>
 <p class="future">视频版 · 待开发</p>
 <aside class="storage"><h3>分装前，先看储存要求</h3><p>这套概念设计尚未验证气密、防潮或儿童防开启性能。对原包装、避光或温湿度有特殊要求的药品，请按说明书保存，仍可选择「仅 APP」提醒。药盒请放在儿童接触不到的地方。</p></aside></section>
-<section class="wrap moments">
-<h2>手机不在身边，药盒也能提醒</h2>
-<div class="moment-list">
-<article><h3>药盒能独立提醒吗？</h3><p>提前把计划同步到药盒。只要药盒有电、时间准确，手机带出门了，家里断了网，药盒也能按已保存的时间亮灯。</p><p>断网时，按键确认会先保存在药盒里。恢复连接后，再到手机上核对记录。</p></article>
-<article><h3>爸妈今天打卡了吗？</h3><p>在外地，打开绑定药盒的手机，切换到妈妈的视角，就能查看她的打卡记录。开启远程同步，手机和药盒都联网时，妈妈按下确认键后，记录就能同步到手机。</p><p>打卡记下的是确认时间。没有记录时，先问问家人，也看看设备是否已同步。</p></article>
-</div></section>
-<section class="faq wrap"><h2>常见问题</h2><div><details><summary>第一次使用怎么连接？<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>打开「药箱」里的「实体药盒」，点右上角的加号。新设备请打开蓝牙，靠近药盒并按照提示配网。<a href="help.html#s4">查看绑定步骤</a></p></details><details><summary>同一时间有两种药怎么办？<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>同一个人、同一时间的两种药，在 App 里可以选同一行。能否放在一起要看各自的储存要求。没有空行时，也可以选「仅 APP」提醒。</p></details><details><summary>已经在手机打卡，为什么还要确认？<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>使用实体药盒时，手机打卡后会先显示「等待确认」。确认前可以撤回，确认后才写入记录、更新库存。</p></details><details><summary>出门后还能同步吗？<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>开启远程同步后，药盒和手机都能联网时可以远程同步。在同一局域网内，App 优先使用局域网。网络中断会影响同步，推送也可能延迟。</p></details><details><summary>不连接药盒可以使用吗？<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>可以。为用药选择「仅 APP」，就能独立使用手机提醒和打卡功能。</p></details></div></section><section class="wrap contact" id="contact">
+<section class="faq wrap" id="qa"><div><p class="tag">常见问题</p><h2>用药打卡答疑</h2><a class="link" href="help.html">查看用户手册 →</a></div>
+<div class="answers">
+<details><summary>出门后，能看到爸妈的打卡吗？</summary><p>用你的手机绑定药盒，开启远程同步。手机和药盒都联网时，爸妈按键确认后，你就能查看打卡记录。</p><a class="link" href="help.html#s4">查看操作步骤 →</a></details>
+<details><summary>断网了，药盒还能提醒吗？</summary><p>提前同步计划，保持药盒通电、时间准确。断网时仍能按已保存的计划亮灯，确认记录会在恢复连接后同步。</p><a class="link" href="help.html#s4">查看操作步骤 →</a></details>
+<details><summary>药品都适合提前分装吗？</summary><p>先看药品说明书。需保留原包装或有特殊储存要求的药品，可以选择「仅 APP」提醒。</p><a class="link" href="help.html#s3">查看操作步骤 →</a></details></div></section>
+<section class="wrap contact" id="contact">
 <div><p class="tag">联系开发者</p><h2>你希望药盒怎样帮到家人？</h2>
 <p>欢迎分享分药、取药或照顾家人的经历。有关产品设计、硬件研发和合作的建议，也欢迎来信。</p></div>
 <div><a class="solid" href="mailto:jianjibox@outlook.com?subject=JianjiBox%20Partnership">合作建议 →</a>

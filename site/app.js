@@ -49,6 +49,9 @@ function toggleMenu(open) {
   one('nav').classList.toggle('open', open);
 }
 menu.onclick = () => toggleMenu(!one('nav').classList.contains('open'));
+one('#nav').addEventListener('click', event => {
+  if (event.target.closest('a')) toggleMenu(false);
+});
 document.addEventListener('click', e => {
   if (!e.target.closest('header')) toggleMenu(false);
 });
@@ -59,11 +62,28 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function setScene(scene) {
-  document.body.dataset.scene = scene;
-  all('[data-theme]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.theme === scene)));
+const theme = one('#theme');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeKey = 'jianjibox.theme';
+function applyTheme() {
+  document.body.dataset.scene = theme.value === 'auto'
+    ? (systemTheme.matches ? 'night' : 'forest') : theme.value;
 }
-all('[data-theme]').forEach(el => el.onclick = () => setScene(el.dataset.theme));
+try {
+  const saved = localStorage.getItem(themeKey);
+  if (['forest','night'].includes(saved)) theme.value = saved;
+} catch {}
+theme.onchange = () => {
+  applyTheme();
+  try { localStorage.setItem(themeKey, theme.value); } catch {}
+};
+systemTheme.addEventListener('change', applyTheme);
+window.addEventListener('storage', event => {
+  if (event.key !== themeKey) return;
+  theme.value = ['forest','night'].includes(event.newValue) ? event.newValue : 'auto';
+  applyTheme();
+});
+applyTheme();
 
 // Placeholders remain inert until the official account URLs are available.
 const social = document.createElement('div');
@@ -88,22 +108,25 @@ for (const [name, icon, url] of [
 }
 one('footer .legal').append(social);
 
-const tour = one('.tour');
-if (tour) {
-  const screens = all('[data-screen]');
-  const descriptions = all('.tour-copy article');
-  const image = one('.tour-frame img');
-  function selectScreen(button) {
-    screens.forEach((item, i) => {
-      item.setAttribute('aria-pressed', String(item === button));
-      descriptions[i].hidden = item !== button;
+const angleImage = one('.angle-image');
+if (angleImage) {
+  const angles = all('[data-angle]');
+  const descriptions = all('.angle-copy p');
+  const labels = ['侧面可见托盘下方的折叠支架','透明翻盖','斜前方看宽幅透光确认键'];
+  function updateAngle() {
+    const index = Number(angleImage.dataset.view || 0);
+    angleImage.setAttribute('aria-label', t(labels[index]));
+    angles.forEach((item, i) => {
+      item.setAttribute('aria-pressed', String(index === i));
+      descriptions[i].hidden = index !== i;
     });
-    image.src = 'docs/manual-20261023/images/0.6.10/' + locale + '-' + button.dataset.screen + '.jpg';
-    image.alt = button.textContent;
   }
-  screens.forEach(button => button.onclick = () => selectScreen(button));
-  window.addEventListener('site-language', () => selectScreen(one('[data-screen][aria-pressed=true]')));
-  selectScreen(screens[0]);
+  angles.forEach(button => button.onclick = () => {
+    angleImage.dataset.view = button.dataset.angle;
+    updateAngle();
+  });
+  window.addEventListener('site-language', updateAngle);
+  updateAngle();
 }
 
 // This preview never persists information or requests notification permission.
@@ -117,7 +140,7 @@ if (one('.device')) {
   const loggedAt = items.map(() => '');
   const devices = all('[data-device]');
   const locations = ['D1', 'D2', 'D4'];
-  let useBox = false;
+  let useBox = devices.length > 0 && location.hash === '#box';
   let panel = 0, selected = 0, returnTo;
   const shade = one('.shade'), content = one('.phone-content');
   const tabs = all('[data-panel]');
@@ -131,6 +154,9 @@ if (one('.device')) {
   function render() {
     devices.forEach(button => {
       button.setAttribute('aria-pressed', String((button.dataset.device === 'box') === useBox));
+    });
+    all('[data-method]').forEach(article => {
+      article.hidden = (article.dataset.method === 'box') !== useBox;
     });
     start.nodeValue = t(finished() ? '重新体验' : state.some(Boolean) ? '继续体验' : initialLabel);
     tabs.forEach((el,i) => el.setAttribute('aria-pressed', String(i===panel)));
@@ -196,6 +222,12 @@ if (one('.device')) {
     resetDemo();
     render();
   });
+  if (devices.length) {
+    window.addEventListener('hashchange', () => {
+      const target = devices.find(button => '#' + button.id === location.hash);
+      if (target) target.click();
+    });
+  }
   one('#try').onclick = e => {
     if (finished()) resetDemo();
     panel = 0;
@@ -220,7 +252,10 @@ if (one('.device')) {
     if ('history' in d) panel=2;
     if ('reset' in d) resetDemo();
     if ('size' in d) content.classList.toggle('big');
-    if ('switch' in d) setScene(({morning:'forest',forest:'night',night:'morning'})[document.body.dataset.scene]);
+    if ('switch' in d) {
+      theme.value = document.body.dataset.scene === 'forest' ? 'night' : 'forest';
+      theme.onchange();
+    }
     render();
     if (d.action && d.action !== '等待确认') {
       const label = d.action==='稍后'?t('已选择稍后提醒'):t(d.action)+' · '+t('已写入演示记录');
@@ -276,16 +311,4 @@ if (demo) {
     ][mode]);
   });
   key.onclick = () => showLight('off', '模拟确认完成，灯光已熄灭。选择上方状态可再次体验。');
-}
-
-const example = one('.example');
-if (example) {
-  const choices = all('.example button[data-people]');
-  for (const button of choices) {
-    button.onclick = () => {
-      example.dataset.people = button.dataset.people;
-      choices.forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-      all('.example p').forEach((el, i) => el.hidden = i !== choices.indexOf(button));
-    };
-  }
 }
