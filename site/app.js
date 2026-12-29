@@ -65,6 +65,47 @@ function setScene(scene) {
 }
 all('[data-theme]').forEach(el => el.onclick = () => setScene(el.dataset.theme));
 
+// Placeholders remain inert until the official account URLs are available.
+const social = document.createElement('div');
+social.className = 'social';
+for (const [name, icon, url] of [
+  ['X', 'x', ''],
+  ['抖音', 'tiktok', ''],
+  ['小红书', 'xiaohongshu', ''],
+  ['TikTok', 'tiktok', '']
+]) {
+  const link = document.createElement('a');
+  link.className = 'social-' + name;
+  link.setAttribute('aria-label', name);
+  link.title = name;
+  if (url) link.href = url;
+  else link.setAttribute('aria-disabled', 'true');
+  const image = new Image();
+  image.alt = '';
+  image.src = 'site/' + icon + '.svg';
+  link.append(image);
+  social.append(link);
+}
+one('footer .legal').append(social);
+
+const tour = one('.tour');
+if (tour) {
+  const screens = all('[data-screen]');
+  const descriptions = all('.tour-copy article');
+  const image = one('.tour-frame img');
+  function selectScreen(button) {
+    screens.forEach((item, i) => {
+      item.setAttribute('aria-pressed', String(item === button));
+      descriptions[i].hidden = item !== button;
+    });
+    image.src = 'docs/manual-20261023/images/0.6.10/' + locale + '-' + button.dataset.screen + '.jpg';
+    image.alt = button.textContent;
+  }
+  screens.forEach(button => button.onclick = () => selectScreen(button));
+  window.addEventListener('site-language', () => selectScreen(one('[data-screen][aria-pressed=true]')));
+  selectScreen(screens[0]);
+}
+
 // This preview never persists information or requests notification permission.
 if (one('.device')) {
   const items = [
@@ -73,6 +114,10 @@ if (one('.device')) {
     ['晚上 8:00','复合维生素','1 粒','晚餐后',18]
   ];
   const state = items.map(() => '');
+  const loggedAt = items.map(() => '');
+  const devices = all('[data-device]');
+  const locations = ['D1', 'D2', 'D4'];
+  let useBox = false;
   let panel = 0, selected = 0, returnTo;
   const shade = one('.shade'), content = one('.phone-content');
   const tabs = all('[data-panel]');
@@ -84,6 +129,9 @@ if (one('.device')) {
   const complete = i => ['已打卡','已跳过'].includes(state[i]);
   const finished = () => state.every((_, i) => complete(i));
   function render() {
+    devices.forEach(button => {
+      button.setAttribute('aria-pressed', String((button.dataset.device === 'box') === useBox));
+    });
     start.nodeValue = t(finished() ? '重新体验' : state.some(Boolean) ? '继续体验' : initialLabel);
     tabs.forEach((el,i) => el.setAttribute('aria-pressed', String(i===panel)));
     const title = ['早上好！','家庭药箱','打卡记录','设置'][panel];
@@ -94,12 +142,15 @@ if (one('.device')) {
       const rows = items.map(([time,name,dose,when],i) => {
         if (complete(i) !== (panel===2)) return '';
         const label = state[i] || '打卡';
-        const summary = pill(i)+'<div><b>'+t(name)+'</b><small>'+t(dose)+' · '+t(when)+'</small></div>';
-        return '<div class="time">'+t(time)+'</div>'+(panel===0 ?
+        const location = useBox && panel===0 ? '<small>'+t('实体药盒')+' · '+locations[i]+'</small>' : '';
+        const summary = pill(i)+'<div><b>'+t(name)+'</b><small>'+t(dose)+' · '+t(when)+'</small>'+location+'</div>';
+        const stamp = panel===2 && loggedAt[i] ? ' · '+t('打卡时间')+' '+loggedAt[i] : '';
+        return '<div class="time">'+t(time)+stamp+'</div>'+(panel===0 ?
           '<button class="dose" data-dose="'+i+'">'+summary+'<span class="action">'+t(label)+'</span></button>' :
           '<div class="dose">'+summary+'<strong class="action '+(label==='已打卡'?'done':'')+'">'+t(label)+'</strong></div>');
       }).join('');
       html += rows || note(panel===2?'暂无记录，回到「今日」试试打卡。':'今天的提醒都已处理。');
+      if (panel===0 && state.includes('等待确认')) html += note('点「等待确认」完成确认或撤回。');
       if (panel===0 && state.some((_,i)=>complete(i))) html += '<button class="setting" data-history>'+t('查看打卡记录 →')+'</button>';
       if (!rows || (panel===2 && rows)) html += reset();
     } else if (panel===1) {
@@ -118,8 +169,12 @@ if (one('.device')) {
     selected = index;
     shade.hidden = false;
     content.inert = one('.dock').inert = true;
-    one('.sheet').innerHTML = '<b>'+t('确认打卡')+'</b>'+t(items[index][1])+' · '+items[index][2]+
-      '<button data-action="已打卡">'+t('打卡')+'</button><button data-action="稍后">'+t('稍后提醒')+'</button><button data-action="已跳过">'+t('跳过')+'</button><button data-close>'+t('取消')+'</button><small>'+t('网页演示 · 不会发送真实提醒')+'</small>';
+    const pending = state[index]==='等待确认';
+    const actions = pending
+      ? '<button data-action="已打卡">'+t('确认已完成')+'</button><button data-action="">'+t('撤回打卡')+'</button>'
+      : '<button data-action="'+(useBox?'等待确认':'已打卡')+'">'+t('打卡')+'</button><button data-action="稍后">'+t('稍后提醒')+'</button><button data-action="已跳过">'+t('跳过')+'</button>';
+    one('.sheet').innerHTML = '<b>'+t(pending?'等待确认':'确认打卡')+'</b>'+t(items[index][1])+' · '+t(items[index][2])+
+      actions+'<button data-close>'+t('取消')+'</button><small>'+t(pending?'确认前不扣库存，也不写入记录。':'网页演示 · 不会发送真实提醒')+'</small>';
     one('.device').scrollIntoView({block:'nearest'});
     one('[data-action]').focus({preventScroll:true});
   }
@@ -128,8 +183,21 @@ if (one('.device')) {
     content.inert = one('.dock').inert = false;
     if (returnTo?.isConnected) returnTo.focus({preventScroll:true});
   }
+  function resetDemo() {
+    state.fill('');
+    loggedAt.fill('');
+    panel = 0;
+  }
+  devices.forEach(button => button.onclick = () => {
+    const next = button.dataset.device === 'box';
+    if (next === useBox) return;
+    if (!shade.hidden) closeSheet();
+    useBox = next;
+    resetDemo();
+    render();
+  });
   one('#try').onclick = e => {
-    if (finished()) state.fill('');
+    if (finished()) resetDemo();
     panel = 0;
     render();
     choose(+one('[data-dose]').dataset.dose, e.currentTarget);
@@ -143,18 +211,18 @@ if (one('.device')) {
     if ('close' in d) return closeSheet();
     if ('action' in d) {
       state[selected]=d.action;
+      if (d.action==='已打卡') {
+        loggedAt[selected]=new Date().toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      }
       closeSheet();
     }
     if ('panel' in d) panel=+d.panel;
     if ('history' in d) panel=2;
-    if ('reset' in d) {
-      state.fill('');
-      panel=0;
-    }
+    if ('reset' in d) resetDemo();
     if ('size' in d) content.classList.toggle('big');
     if ('switch' in d) setScene(({morning:'forest',forest:'night',night:'morning'})[document.body.dataset.scene]);
     render();
-    if ('action' in d) {
+    if (d.action && d.action !== '等待确认') {
       const label = d.action==='稍后'?t('已选择稍后提醒'):t(d.action)+' · '+t('已写入演示记录');
       const el = document.createElement('div');
       el.className='feedback';
@@ -185,79 +253,15 @@ const demo = one('.demo-box');
 if (demo) {
   const key = one('.confirm-key');
   const modes = all('[data-mode]');
-  const soundButtons = all('.listen,.grille');
-  const renderBox = one('.render-box');
-  let context, tone, timer, remaining = 0;
-  function setSound(on) {
-    soundButtons.forEach(button => button.setAttribute('aria-pressed', String(on)));
-    const label = t(on ? '停止试听' : '试听蜂鸣');
-    one('.listen').textContent = label;
-    one('.grille').setAttribute('aria-label', label);
-  }
-  function silence() {
-    remaining = 0;
-    clearInterval(timer);
-    if (tone) tone.stop();
-    tone = null;
-    setSound(false);
-  }
-  function beep() {
-    if (!remaining || document.hidden || demo.dataset.light === 'off') return;
-    // Use one timer for the preview. Seeking the CSS animation can itself
-    // emit an iteration event, so never trigger a beep from that event.
-    for (const light of renderBox.getAnimations({subtree:true})) {
-      if (light.animationName === 'led') light.currentTime = 0;
-    }
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    const now = context.currentTime;
-    oscillator.frequency.value = 1040;
-    gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(.055, now + .01);
-    gain.gain.linearRampToValueAtTime(0, now + .18);
-    oscillator.connect(gain).connect(context.destination);
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      gain.disconnect();
-      if (tone === oscillator && remaining === 0) silence();
-    };
-    tone = oscillator;
-    oscillator.start();
-    oscillator.stop(now + .19);
-    remaining--;
-  }
-  soundButtons.forEach(button => button.onclick = async () => {
-    if (remaining || tone) return silence();
-    if (demo.dataset.light === 'off') modes[0].click();
-    try {
-      context ??= new AudioContext();
-      remaining = 5;
-      setSound(true);
-      await context.resume();
-      if (!remaining) return;
-      timer = setInterval(beep, 1000);
-      beep();
-    } catch {
-      silence();
-      setNote('浏览器无法播放声音，仍可查看灯光演示。');
-    }
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
-  window.addEventListener('pagehide', silence);
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) silence();
-  }).observe(demo);
   let lastNote = '绿灯闪烁，提醒你查看 D4 药格。';
   function setNote(message) {
     lastNote = message;
     one('#light-note').textContent = t(message);
   }
   window.addEventListener('site-language', () => {
-    setSound(Boolean(remaining || tone));
     setNote(lastNote);
   });
   function showLight(mode, message) {
-    if (mode === 'off') silence();
     demo.dataset.light = mode;
     key.disabled = mode === 'off';
     modes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.mode === mode)));

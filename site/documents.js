@@ -6,27 +6,27 @@ function addFamilyBanner() {
   const copy = {
     'zh-Hans': [
       '父母省心，儿女安心。',
-      '周末，帮父母把下周的药分好，也可以教他们按星期和时间自己分装。在手机上设好提醒，到了时间，药盒会响，对应的药格也会亮。',
+      '周末，帮父母把下周的药分好，也可以教他们按星期和时间自己分装。在手机上设好提醒，到了时间，对应的药格会亮。',
       '父母吃完药，按一下发光的「确认」键。用你的手机绑定药盒并开启远程同步后，出门在外也能看到他们的打卡记录。',
-      '查看实体药盒', '设置用药提醒', '药盒效果图'
+      '查看实体药盒', '设置用药提醒', '药盒概念效果图'
     ],
     'zh-Hant': [
       '父母省心，兒女安心。',
-      '週末，幫父母把下週的藥分好，也可以教他們依星期和時間自己分裝。在手機上設好提醒，時間一到，藥盒會響，對應的藥格也會亮。',
+      '週末，幫父母把下週的藥分好，也可以教他們依星期和時間自己分裝。在手機上設好提醒，時間一到，對應的藥格會亮。',
       '父母吃完藥，按一下發光的「確認」鍵。用你的手機綁定藥盒並開啟遠端同步後，出門在外也能看到他們的打卡紀錄。',
-      '查看實體藥盒', '設定用藥提醒', '藥盒示意圖'
+      '查看實體藥盒', '設定用藥提醒', '藥盒概念示意圖'
     ],
     en: [
       'A weekly routine you can share',
-      'Help your parents sort a week of medication by day and time. Set reminders on your phone. When a dose is due, the box beeps and the right compartment lights up.',
+      'Help your parents sort a week of medication by day and time. Set reminders on your phone. When a dose is due, the right compartment lights up.',
       'After taking their medication, your parents press the lit button to check in. Pair the box with your phone and turn on remote sync to see their check-ins while you’re away.',
       'Explore the pill box', 'Set reminders', 'Pill box concept'
     ],
     ja: [
       '離れていても、家族に安心を',
-      '週に一度、ご両親と一緒に曜日と時間ごとにお薬を分けましょう。スマホで設定した時間になると、ピルボックスが音と光で開ける場所を知らせます。',
+      '週に一度、ご両親と一緒に曜日と時間ごとにお薬を分けましょう。スマホで設定した時間になると、ピルボックスが光で開ける場所を知らせます。',
       '服用後は、光っている確認ボタンを押すだけ。ご自身のスマホとピルボックスをペアリングしてリモート同期をオンにすると、外出先でもご両親の服薬記録を確認できます。',
-      'ピルボックスを見る', '通知を設定する', '製品イメージ'
+      'ピルボックスを見る', '通知を設定する', '薬箱のコンセプト画像'
     ]
   };
   banner.classList.add('family-guide');
@@ -39,7 +39,6 @@ function addFamilyBanner() {
       <img src="site/story.jpg" alt="" fetchpriority="high">
       <figure><div class="render-box">
         <img src="site/box.jpg" width="1448" height="1086" alt="">
-        <span class="grille left"></span><span class="grille"></span>
       </div><figcaption></figcaption></figure>
     </div>`;
   title.classList.add('tag');
