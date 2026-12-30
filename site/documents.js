@@ -98,11 +98,12 @@ indexList.addEventListener('click', () => { if (compact.matches) indexBox.open =
 let activeCards = [], active = -1, reading = null;
 // A reader can scroll beyond the chapter named in the URL.
 languagePicker.addEventListener('change', () => {
-  reading = activeCards[0]?.getBoundingClientRect().top <= 125 ? active : -1;
+  trackSection();
+  reading = activeCards[0]?.getBoundingClientRect().top <= 145 ? active : -1;
 }, true);
 function trackSection() {
   let current = 0;
-  while (current+1 < activeCards.length && activeCards[current+1].getBoundingClientRect().top < 125) current++;
+  while (current+1 < activeCards.length && activeCards[current+1].getBoundingClientRect().top < 145) current++;
   if (current === active) return;
   indexList.children[active]?.removeAttribute('aria-current');
   active = current;
@@ -134,7 +135,10 @@ function displayDocument() {
     url.hash = activeCards[n]?.id || section.id;
     history.replaceState(null,'',url);
   }
-  document.title = one('.doc-title h1').textContent+' · JianjiBox';
+  for (const link of all('.privacy-cover [data-policy]')) {
+    link.href = '#' + activeCards[Number(link.dataset.policy)].id;
+  }
+  document.title = (one('.privacy-cover') ? t('隐私政策') : one('.doc-title h1').textContent)+' · JianjiBox';
   if (n >= 0) activeCards[n]?.scrollIntoView({behavior:'instant'});
   trackSection();
 }
@@ -148,6 +152,7 @@ window.addEventListener('hashchange', () => {
   } else if (section?.id === location.hash.slice(1)) {
     window.scrollTo(0,0);
   }
+  trackSection();
 });
 displayDocument();
 window.addEventListener('load', () => {
