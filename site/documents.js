@@ -1,60 +1,3 @@
-// Keep this web-only introduction outside the four generated manual sections.
-function addFamilyBanner() {
-  const banner = one('.help .doc-title');
-  if (!banner) return;
-  const title = banner.querySelector('h1');
-  const copy = {
-    'zh-Hans': [
-      '父母省心，儿女安心。',
-      '周末，帮父母把下周的药分好，也可以教他们按星期和时间自己分装。在手机上设好提醒，到了时间，对应的药格会亮。',
-      '父母吃完药，按一下发光的「确认」键。用你的手机绑定药盒并开启远程同步后，出门在外也能看到他们的打卡记录。',
-      '查看实体药盒', '设置用药提醒', '药盒概念效果图'
-    ],
-    'zh-Hant': [
-      '父母省心，兒女安心。',
-      '週末，幫父母把下週的藥分好，也可以教他們依星期和時間自己分裝。在手機上設好提醒，時間一到，對應的藥格會亮。',
-      '父母吃完藥，按一下發光的「確認」鍵。用你的手機綁定藥盒並開啟遠端同步後，出門在外也能看到他們的打卡紀錄。',
-      '查看實體藥盒', '設定用藥提醒', '藥盒概念示意圖'
-    ],
-    en: [
-      'A weekly routine you can share',
-      'Help your parents sort a week of medication by day and time. Set reminders on your phone. When a dose is due, the right compartment lights up.',
-      'After taking their medication, your parents press the lit button to check in. Pair the box with your phone and turn on remote sync to see their check-ins while you’re away.',
-      'Explore the pill box', 'Set reminders', 'Pill box concept'
-    ],
-    ja: [
-      '離れていても、家族に安心を',
-      '週に一度、ご両親と一緒に曜日と時間ごとにお薬を分けましょう。スマホで設定した時間になると、ピルボックスが光で開ける場所を知らせます。',
-      '服用後は、光っている確認ボタンを押すだけ。ご自身のスマホとピルボックスをペアリングしてリモート同期をオンにすると、外出先でもご両親の服薬記録を確認できます。',
-      'ピルボックスを見る', '通知を設定する', '薬箱のコンセプト画像'
-    ]
-  };
-  banner.classList.add('family-guide');
-  banner.innerHTML = `
-    <div class="guide-copy">
-      <h2></h2><p></p><p></p>
-      <div class="guide-actions"><a class="solid"><span></span> ↗</a><a class="link"><span></span> ↓</a></div>
-    </div>
-    <div class="guide-photo">
-      <picture><source type="image/webp" media="(max-width: 820px)" srcset="site/story-small.webp"><source type="image/webp" srcset="site/story.webp"><img src="site/story.jpg" alt="" fetchpriority="high"></picture>
-      <figure><div class="render-box">
-        <picture><source type="image/webp" media="(max-width: 820px)" srcset="site/box-small.webp"><source type="image/webp" srcset="site/box.webp"><img src="site/box.jpg" width="1448" height="1086" alt=""></picture>
-      </div><figcaption></figcaption></figure>
-    </div>`;
-  banner.querySelector('.guide-copy').prepend(title);
-  const fields = banner.querySelectorAll('h2,p,.guide-actions span,figcaption');
-  function translateBanner() {
-    fields.forEach((node, i) => { node.textContent = copy[locale][i]; });
-    banner.querySelector('.solid').href = 'box.html?lang=' + locale;
-    banner.querySelector('.link').href = '#' + 'stej'[locales.indexOf(locale)] + '3';
-    banner.querySelector('.guide-photo > picture img').alt = t('母女在家中一起查看手机');
-    banner.querySelector('.render-box img').alt = t('矩形药盒，七列四行，前方是宽幅确认键');
-  }
-  translateBanner();
-  window.addEventListener('site-language', translateBanner);
-}
-addFamilyBanner();
-
 // The App generators own the four language sections. Keep their copy intact.
 const indexBox = one('.doc-index');
 const indexList = one('.doc-index div');
@@ -158,3 +101,65 @@ displayDocument();
 window.addEventListener('load', () => {
   if (targetSection()?.id === location.hash.slice(1)) window.scrollTo({top:0,behavior:'instant'});
 });
+// Search the active language only. Keep queries on the device.
+function setupGuideSearch() {
+  const host = one('.help .doc-title');
+  if (!host) return;
+  const input = document.createElement('input');
+  input.type = 'search';
+  input.autocomplete = 'off';
+  const results = document.createElement('div');
+  results.className = 'guide-results';
+  results.setAttribute('aria-live','polite');
+  const shortcuts = document.createElement('div');
+  shortcuts.className = 'guide-shortcuts';
+  host.append(input, shortcuts, results);
+  function search() {
+    results.replaceChildren();
+    const key = input.value.trim().toLocaleLowerCase();
+    if (!key) return;
+    for (const card of activeCards) {
+      const match = [...card.querySelectorAll('h2,h3,summary,p,li')].find(el => el.textContent.toLocaleLowerCase().includes(key));
+      if (!match) continue;
+      const link = document.createElement('a');
+      link.href = '#'+card.id;
+      link.textContent = card.querySelector('h2').textContent;
+      if (match.tagName !== 'H2') {
+        const excerpt = document.createElement('small');
+        const text = match.textContent.trim();
+        const start = Math.max(0, text.toLocaleLowerCase().indexOf(key)-24);
+        excerpt.textContent = (start?'…':'')+text.slice(start,start+100)+(text.length>start+100?'…':'');
+        link.append(excerpt);
+      }
+      link.onclick = event => {
+        event.preventDefault();
+        const detail = match.closest('details');
+        if (detail) detail.open = true;
+        history.pushState(null,'','#'+card.id);
+        match.tabIndex = -1;
+        match.focus({preventScroll:true});
+        match.scrollIntoView({block:'center',behavior:'instant'});
+      };
+      results.append(link);
+    }
+    if (!results.children.length) results.textContent = t('没有找到相关内容，请换个关键词。');
+  }
+  function refreshSearch() {
+    input.placeholder = t('搜索手册，例如「撤回」或「库存」');
+    input.setAttribute('aria-label', t('搜索用户手册'));
+    shortcuts.replaceChildren(...[0,5,9].map(i => {
+      const a = document.createElement('a');
+      a.href = '#'+activeCards[i].id;
+      a.textContent = activeCards[i].querySelector('h2').textContent.replace(/^\d+[.、]\s*/, '');
+      return a;
+    }));
+    search();
+  }
+  input.addEventListener('input',search);
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Enter') results.querySelector('a')?.click();
+  });
+  refreshSearch();
+  window.addEventListener('site-language',refreshSearch);
+}
+setupGuideSearch();

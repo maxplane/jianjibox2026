@@ -85,29 +85,6 @@ window.addEventListener('storage', event => {
 });
 applyTheme();
 
-// Placeholders remain inert until the official account URLs are available.
-const social = document.createElement('div');
-social.className = 'social';
-for (const [name, icon, url] of [
-  ['X', 'x', ''],
-  ['抖音', 'tiktok', ''],
-  ['小红书', 'xiaohongshu', ''],
-  ['TikTok', 'tiktok', '']
-]) {
-  const link = document.createElement('a');
-  link.className = 'social-' + name;
-  link.setAttribute('aria-label', name);
-  link.title = name;
-  if (url) link.href = url;
-  else link.setAttribute('aria-disabled', 'true');
-  const image = new Image();
-  image.alt = '';
-  image.src = 'site/' + icon + '.svg';
-  link.append(image);
-  social.append(link);
-}
-one('footer .legal').append(social);
-
 const angleImage = one('.angle-image');
 if (angleImage) {
   const angles = all('[data-angle]');

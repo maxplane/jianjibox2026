@@ -20,51 +20,52 @@ if (CSS.supports('background-image', 'image-set(url(x) type("image/webp"))')) {
   document.head.append(preload);
 }
 </script>
-<link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=13"><script src="site/language.js?v=13" defer></script><script src="site/app.js?v=8" defer></script>
+<link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=17"><script src="site/language.js?v=17" defer></script><script src="site/app.js?v=17" defer></script>
 </head>
 <body class="index" data-scene="forest"><script>document.body.dataset.scene = initialScene;</script><a class="skip" href="#main">跳至正文</a>
 <header><div class="wrap top"><a href="index.html" class="brand"><img src="site/mark.png" width="42" height="42" alt="">简记药箱</a><nav id="nav" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="features.html">功能介绍</a><a href="box.html">实体药盒</a><a href="story.html">设计初衷</a><a href="help.html">用户手册</a></nav><label class="theme-control">
 <span aria-hidden="true" class="theme-symbol"></span>
 <select id="theme" aria-label="网页主题">
 <option value="auto">自动</option><option value="forest">森林</option><option value="night">星空</option>
-</select></label><label class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><span aria-hidden="true"></span><select id="language" aria-label="选择语言"><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label><a class="get-app" href="#download"><strong>下载 App</strong><span>暂未上架</span></a><button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
+</select></label><label class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><span aria-hidden="true"></span><select id="language" aria-label="选择语言"><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label><a class="get-app" href="#download"><strong>试用简记药箱</strong><span>TestFlight</span></a><button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
 <main id="main">
 <section class="hero"><div class="wrap stage">
-<div class="intro"><h1>用药有提醒，<br>打卡有记录<span>。</span></h1>
-<p class="lead">早上的药吃过了吗？打开记录就能查。<br>帮爸妈设好提醒，也能一起分好一周的药。</p>
-<div class="actions"><button class="solid" id="try"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>体验打卡</button><a href="#tools" class="soft">两种用法 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="intro"><p class="availability">iPhone · TestFlight 测试版</p><h1>用药有提醒，<br>打卡有记录<span>。</span></h1>
+<p class="lead">为自己和家人设置提醒。打开「今日」看用药安排，打卡后可查时间和余量。</p>
+<div class="actions"><button class="solid" id="try"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>体验打卡</button><a href="#download" class="soft">如何安装 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<p class="demo-caption">网页演示使用示例数据，无需填写个人信息。</p>
 </div>
 <div class="show"><div class="device" id="demo" aria-label="简记药箱交互演示">
  <div class="screen"><div class="status">8:00<span class="island"></span><span class="signal"><i></i><i></i><i></i><i></i></span><svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4q8-6 16 0M4 7.5q5-4 10 0M7 11q2-2 4 0"/></svg><i class="battery"></i></div>
  <div class="phone-content"></div>
  <div class="dock"><button data-panel="0"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(40 12 12)"><rect x="6.8" y="1" width="10.4" height="22" rx="5.2"/><path d="M7 12h10"/></g></svg>今日</button><button data-panel="1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="4"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2m-7 7h6m-3-3v6"/></svg>药箱</button><button data-panel="2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5 5-5"/></svg>记录</button><button data-panel="3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 4 0 1 2.6 2 1 2.5-.7 1.8 3.4-1.8 2v3.4l1.8 2-1.8 3.4-2.5-.7-2 1-1 2.6h-4l-1-2.6-2-1-2.5.7-1.8-3.4 1.8-2v-3.4l-1.8-2 1.8-3.4 2.5.7 2-1z"/><circle cx="12" cy="12" r="3.4"/></svg>设置</button></div>
  <div class="shade" hidden><section class="sheet" role="dialog" aria-label="模拟打卡"></section></div></div></div></div>
-<a href="#tools" class="scroll" aria-label="向下浏览"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div></section>
+</div></section>
+<div role="navigation" class="wrap guide-links" aria-label="快速了解">
+<a href="help.html#s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v16H5zM9 3v4m6-4v4M5 10h14m-10 5 2 2 4-4"/></svg><span>设置第一条提醒</span></a>
+<a href="help.html#s7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 6v5h5m4-4v5l4 2"/></svg><span>查看打卡记录</span></a>
+<a href="privacy.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg><span>了解数据与隐私</span></a>
+</div>
 <section class="wrap block ways" id="tools">
-<h2>今天，你想怎么记？</h2>
+<h2>只用手机，还是配合药盒？</h2>
 <div class="way-grid">
-<article><p class="method-label">仅 App</p><h3>不用分药，吃完点一下</h3>
+<article><picture><source type="image/webp" media="(max-width: 820px)" srcset="site/travel-small.webp"><source type="image/webp" srcset="site/travel.webp"><img src="site/travel.jpg" width="1280" height="853" loading="lazy" alt="出门在外，午餐时查看手机提醒"></picture><p class="method-label">iPhone · TestFlight 测试版</p><h3>不用分药，吃完点一下</h3>
 <p>药品留在原包装里。手机按时提醒，点一下打卡，时间和余量一起记下。</p>
 <a href="features.html#app" class="link">体验 App 打卡 →</a></article>
-<article><p class="method-label">配合药盒</p><h3>提前分药，跟着灯光找</h3>
+<article><picture><source type="image/webp" media="(max-width: 820px)" srcset="site/family-small.webp"><source type="image/webp" srcset="site/family.webp"><img width="1536" height="1024" loading="lazy" src="site/family.jpg" alt="母女在餐桌旁一起整理药盒"></picture><p class="method-label">实体药盒 · 概念设计</p><h3>提前分药，跟着灯光找</h3>
 <p>按星期和时间分好药。到点看哪一格亮，吃完按确认键。药盒目前为概念设计。</p>
 <a href="features.html#box" class="link">体验药盒确认 →</a></article>
 </div></section>
-<section class="wrap duo family" id="family">
-<figure><picture><source type="image/webp" media="(max-width: 820px)" srcset="site/family-small.webp"><source type="image/webp" srcset="site/family.webp"><img width="1536" height="1024" loading="lazy" src="site/family.jpg" alt="母女在餐桌旁一起整理药盒"></picture><figcaption>实体药盒 · 概念设计</figcaption></figure>
-<div><h2>周末回家，陪爸妈分好一周的药</h2>
-<p>妈妈念药名，女儿对照「用药计划」核对时间和用量。分好后，妈妈指着第四行问，周四晚上的药在这儿吧？女儿拿起 D4，递到妈妈手里。</p>
-<a class="link" href="story.html">设计初衷 →</a></div></section>
-<section class="wrap block scenes"><h2>生活里的用药场景</h2>
-<div class="scene-grid">
-<article><picture><source type="image/webp" media="(max-width: 820px)" srcset="site/independent-small.webp"><source type="image/webp" srcset="site/independent.webp"><img src="site/independent.jpg" width="1280" height="853" loading="lazy" alt="老人独自在家，查看亮起的药格"></picture><h3>一个人住，也能自己看着灯取药</h3><p>早饭后，手机还在卧室。只要提前同步好计划，药盒通电、时间准确，就能跟着灯光找到这一格。吃完按确认键，断网时也能先把记录留在盒里。</p></article>
-<article><picture><source type="image/webp" media="(max-width: 820px)" srcset="site/travel-small.webp"><source type="image/webp" srcset="site/travel.webp"><img src="site/travel.jpg" width="1280" height="853" loading="lazy" alt="出门在外，午餐时查看手机提醒"></picture><h3>出差几天，带上原包装就好</h3><p>午饭时手机响了，打开「今日」就能看药名和用量。选「仅 App」，吃完打卡，余量也跟着更新。</p></article>
-<article><picture><source type="image/webp" media="(max-width: 820px)" srcset="site/call-small.webp"><source type="image/webp" srcset="site/call.webp"><img src="site/call.jpg" width="1280" height="853" loading="lazy" alt="儿子在家和父亲通电话"></picture><h3>给爸爸打电话，聊聊今天的事</h3><p>提前绑定药盒并开启远程同步。双方联网后，爸爸按键确认的时间就能同步到你的手机。打电话时，可以先问问他今天去哪儿散步了。</p></article>
-</div><small>药盒场景为概念示意图</small></section>
+<section id="family" class="wrap privacy-focus">
+<div><h2>用药资料，默认保存在本机</h2><p>你可以隐藏锁屏通知里的药名，也可以选择是否开启药盒远程同步。使用远程同步或 iCloud 备份时，数据会离开本机。</p>
+<a href="privacy.html" class="link">查看隐私政策 →</a></div>
+<div><h2>一次打卡，记录一次操作</h2><p>没有打卡记录，也可能是忘了打卡。请先核对实际用药情况。简记药箱提供提醒与记录，不能确认是否已经服药。</p>
+<a href="help.html#s7" class="link">查看记录说明 →</a></div>
+</section>
 <section class="faq wrap" id="qa"><div><h2>用药打卡答疑</h2><a class="link" href="help.html#s11">查看全部常见问题 →</a></div>
 <div class="answers">
-<details><summary>需要购买实体药盒吗？</summary><p>只用 iPhone 就可以设置提醒、打卡和查记录。在用药计划里选「仅 APP」，药品可以继续放在原包装里。</p><a class="link" href="help.html#s1">查看操作步骤 →</a></details>
-<details><summary>一家人能共用一个药箱吗？</summary><p>最多 6 位家人可以共用一个家庭药箱。每个人有自己的用药计划，添加药品时可以按批次区分余量和有效期。</p><a class="link" href="help.html#s9">查看操作步骤 →</a></details>
+<details><summary>没有实体药盒，也能用吗？</summary><p>只用 iPhone 就可以设置提醒、打卡和查记录。在用药计划里选「仅 APP」，药品可以继续放在原包装里。</p><a class="link" href="help.html#s1">查看操作步骤 →</a></details>
+<details><summary>一家人能共用一个药箱吗？</summary><p>最多 6 位家人可以共用一个家庭药箱。每个人有自己的用药计划，同一种药的不同批次可以分别记录余量和有效期。</p><a class="link" href="help.html#s9">查看操作步骤 →</a></details>
 <details><summary>记不清早上有没有吃药，怎么办？</summary><p>打开「记录」，选今天的日期，查看打卡时间。没有记录也可能是忘了打卡。先核对实际用药情况，再决定下一步。</p><a class="link" href="help.html#s7">查看操作步骤 →</a></details>
 <details><summary>刚才点错了，能撤回吗？</summary><p>仅用 App 时，查看记录里是否有「撤回打卡」。配合药盒时，可以在「等待确认」期间撤回，确认后无法撤回。</p><a class="link" href="help.html#s6">查看操作步骤 →</a></details>
 <details><summary>提醒响了，正在开会怎么办？</summary><p>选「稍后提醒」，手机会在 15 分钟后再提醒一次。每次最多推迟两次。</p><a class="link" href="help.html#s5">查看操作步骤 →</a></details>
@@ -72,9 +73,9 @@ if (CSS.supports('background-image', 'image-set(url(x) type("image/webp"))')) {
 <details><summary>断网了，药盒还能提醒吗？</summary><p>提前同步计划，保持药盒通电、时间准确。断网时仍能按已保存的计划亮灯，确认记录会在恢复连接后同步。</p><a class="link" href="help.html#s4">查看操作步骤 →</a></details>
 <details><summary>药品都适合提前分装吗？</summary><p>先看药品说明书。需保留原包装或有特殊储存要求的药品，可以选择「仅 APP」提醒。</p><a class="link" href="help.html#s3">查看操作步骤 →</a></details></div></section>
 <section class="wrap contact" id="contact">
-<div><h2>你希望药盒怎样帮到家人？</h2>
-<p>欢迎分享分药、取药或照顾家人的经历。有关产品设计、硬件研发和合作的建议，也欢迎来信。</p></div>
-<div><a class="solid" href="mailto:jianjibox@outlook.com?subject=JianjiBox%20Partnership">合作建议 →</a>
+<div><h2>有问题，直接联系我们</h2>
+<p>欢迎反馈使用问题或提出合作建议。来信时请勿附上处方、药品清单或其他个人健康信息。</p></div>
+<div><a class="solid" href="mailto:jianjibox@outlook.com">发邮件 →</a>
 <a class="link" href="mailto:jianjibox@outlook.com">jianjibox@outlook.com</a></div></section>
 <section id="download" class="wrap download"><div><h2>下载简记药箱</h2><p>App 暂未上架。现在可以用网页里的示例试试打卡。</p></div>
 <div><a class="solid" href="features.html#try">在线体验 →</a><a class="link" href="help.html">用户手册</a></div></section>
