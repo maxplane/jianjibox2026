@@ -285,95 +285,116 @@ if (one('.device')) {
   render();
 }
 const demo = one('.demo-box');
-if (demo && one('.listen')) {
+if (demo) {
   const key = one('.confirm-key');
   const modes = all('[data-mode]');
-  const listen = one('.listen');
+  const choices = all('[data-sound]');
   const renderBox = one('.render-box');
-  let context, tone, timer, remaining = 0, session = 0;
-  function updateSound() {
-    const active = Boolean(remaining || tone);
-    listen.setAttribute('aria-pressed', String(active));
-    listen.querySelector('span').textContent = t(active ? '停止试听' : '试听提醒声音');
-  }
-  function silence() {
-    session++;
-    remaining = 0;
-    clearInterval(timer);
-    if (tone) tone.stop();
-    tone = null;
-    updateSound();
-  }
-  function beep() {
-    if (document.hidden || demo.dataset.light === 'off') return silence();
-    // Align both LED masks to each tone, even after a delayed timer tick.
-    for (const light of renderBox.getAnimations({subtree:true})) {
-      if (light.animationName === 'led') light.currentTime = 0;
-    }
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    const now = context.currentTime;
-    oscillator.frequency.value = 1040;
-    gain.gain.setValueAtTime(0, now);
-    gain.gain.linearRampToValueAtTime(.055, now + .01);
-    gain.gain.linearRampToValueAtTime(0, now + .18);
-    oscillator.connect(gain).connect(context.destination);
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      gain.disconnect();
-      if (tone === oscillator && remaining === 0) silence();
-    };
-    tone = oscillator;
-    oscillator.start();
-    oscillator.stop(now + .19);
-    if (--remaining === 0) clearInterval(timer);
-  }
-  listen.onclick = async () => {
-    if (remaining || tone) return silence();
-    if (demo.dataset.light === 'off') modes[0].click();
-    const current = ++session;
-    try {
-      context ??= new AudioContext();
-      remaining = 5;
-      updateSound();
-      await context.resume();
-      if (current !== session) return;
-      timer = setInterval(beep, 1000);
-      beep();
-    } catch {
-      if (current !== session) return;
-      silence();
-      setNote('浏览器无法播放声音，仍可查看灯光演示。');
-    }
-  };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
-  window.addEventListener('pagehide', silence);
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) silence();
-  }).observe(demo);
-  let lastNote = '绿灯闪烁，提醒你查看 D4 药格。';
+  const notes = [
+    '绿灯闪烁，提醒你查看 D4 药格。',
+    '橙灯闪烁，手机已打卡，等待确认。',
+    '红灯闪烁，提醒已超时。请先核对用药记录。'
+  ];
+  const cache = new Map();
+  let context, active, source, timer, request, lastNote = notes[0];
   function setNote(message) {
     lastNote = message;
     one('#light-note').textContent = t(message);
   }
-  window.addEventListener('site-language', () => {
-    updateSound();
-    setNote(lastNote);
-  });
+  window.addEventListener('site-language', () => setNote(lastNote));
+  function stop() {
+    clearTimeout(timer);
+    request?.abort();
+    request = null;
+    if (source) {
+      source.onended = null;
+      source.stop();
+      source.disconnect();
+      source = null;
+    }
+    active?.setAttribute('aria-pressed', 'false');
+    active?.removeAttribute('aria-busy');
+    active = null;
+  }
   function showLight(mode, message) {
-    if (mode === 'off') silence();
+    stop();
     demo.dataset.light = mode;
     key.disabled = mode === 'off';
     modes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.mode === mode)));
     setNote(message);
   }
-  modes.forEach(button => button.onclick = () => {
-    const mode = button.dataset.mode;
-    showLight(mode, [
-      '绿灯闪烁，提醒你查看 D4 药格。',
-      '橙灯闪烁，手机已打卡，等待确认。',
-      '红灯闪烁，提醒已超时。请先核对用药记录。'
-    ][mode]);
-  });
+  modes.forEach(button => button.onclick = () => showLight(button.dataset.mode, notes[button.dataset.mode]));
   key.onclick = () => showLight('off', '模拟确认完成，灯光已熄灭。选择上方状态可再次体验。');
+
+  function morning() {
+    // Keep the original 1040 Hz, 10 ms attack and 180 ms decay.
+    const rate = context.sampleRate;
+    const buffer = context.createBuffer(1, Math.ceil(rate * .19), rate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) {
+      const time = i / rate;
+      const envelope = Math.max(0, Math.min(time / .01, (.18 - time) / .17));
+      samples[i] = .055 * envelope * Math.sin(2 * Math.PI * 1040 * time);
+    }
+    return buffer;
+  }
+  async function loadSound(name, signal) {
+    if (cache.has(name)) return cache.get(name);
+    if (name === 'morning') return morning();
+    const response = await fetch('site/audio/' + name + '.mp3', {signal});
+    if (!response.ok) throw new Error('Audio unavailable');
+    const buffer = await context.decodeAudioData(await response.arrayBuffer());
+    cache.set(name, buffer);
+    return buffer;
+  }
+  function play(buffer, count) {
+    if (document.hidden) return stop();
+    const node = context.createBufferSource();
+    source = node;
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.onended = () => {
+      node.disconnect();
+      if (source !== node) return;
+      source = null;
+      if (count === 1) stop();
+    };
+    // Each onset resets both LED masks, respecting reduced motion.
+    for (const light of renderBox.getAnimations({subtree:true})) {
+      if (light.animationName === 'led') light.currentTime = 0;
+    }
+    source.start();
+    if (count > 1) timer = setTimeout(() => play(buffer, count - 1), Math.ceil(buffer.duration) * 1000);
+  }
+  choices.forEach(button => button.onclick = async () => {
+    const same = active === button;
+    stop();
+    if (same) return;
+    const voice = button.closest('.voices');
+    // A due-dose voice must never accompany an overdue or pending confirmation.
+    if (voice || key.disabled) showLight('0', notes[0]);
+    else setNote(notes[demo.dataset.light]);
+    active = button;
+    active.setAttribute('aria-pressed', 'true');
+    active.setAttribute('aria-busy', 'true');
+    request = new AbortController();
+    const {signal} = request;
+    const name = button.dataset.sound;
+    try {
+      context ??= new AudioContext();
+      const [, buffer] = await Promise.all([context.resume(), loadSound(name, signal)]);
+      if (signal.aborted) return;
+      button.removeAttribute('aria-busy');
+      play(buffer, voice ? 1 : name === 'morning' ? 5 : 3);
+    } catch {
+      if (signal.aborted) return;
+      stop();
+      setNote('浏览器无法播放声音，仍可查看灯光演示。');
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  window.addEventListener('pagehide', stop);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) stop();
+  }).observe(demo.closest(".sound-demo"));
 }
