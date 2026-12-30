@@ -117,6 +117,15 @@ nav{gap:clamp(26px,3.3vw,60px);font-size:15px;font-weight:500}
 .band{background:linear-gradient(95deg,#fff5e7e8,transparent),url(forest.jpg) center 59%/cover;padding:98px 0}
 .band p:not(.tag){max-width:530px;color:var(--ink)}
 .duo+.block,.faq{border-top:1px solid var(--line)}
+.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,42px);margin-top:36px}
+.scene-grid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:22px}
+.scene-grid h3{margin:22px 0 10px;line-height:1.4}
+.scenes small{display:block;color:var(--muted);margin-top:22px}
+@media(max-width:820px){.scene-grid{grid-template-columns:1fr;gap:36px}}
+.doc-copy details summary{padding:18px 0;line-height:1.5}
+.doc-copy details summary:after{content:'+';color:var(--accent)}
+.doc-copy details[open] summary:after{content:'−'}
+.doc-copy details p{padding-bottom:18px}
 .faq{display:grid;grid-template-columns:1fr 2fr;gap:3%}
 summary{list-style:none;font-size:19px;font-weight:550;justify-content:space-between;gap:20px;padding:24px 0}
 summary::-webkit-details-marker{display:none}

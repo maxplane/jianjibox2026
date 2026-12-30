@@ -62,6 +62,28 @@ const indexList = one('.doc-index div');
 const sections = all('.doc-copy > [lang]');
 const compact = matchMedia('(max-width: 820px)');
 const cards = section => [...section.querySelectorAll('.card')];
+// Keep the generated guide readable without scripts and fold only FAQ pairs on screen.
+for (const question of all('.help .doc-copy .card[id$="11"] > h3')) {
+  const answer = question.nextElementSibling;
+  if (answer?.tagName !== 'P') continue;
+  const entry = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = question.textContent;
+  question.replaceWith(entry);
+  entry.append(summary, answer);
+}
+window.addEventListener('beforeprint', () => {
+  for (const entry of all('.help .doc-copy details:not([open])')) {
+    entry.dataset.printOpen = '';
+    entry.open = true;
+  }
+});
+window.addEventListener('afterprint', () => {
+  for (const entry of all('.help .doc-copy details[data-print-open]')) {
+    entry.open = false;
+    delete entry.dataset.printOpen;
+  }
+});
 sections.forEach((section, i) => {
   cards(section).forEach((card, n) => {
     if (!card.id) card.id = 'policy-' + locales[i] + '-' + n;
