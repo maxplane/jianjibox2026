@@ -370,9 +370,7 @@ if (demo) {
     const same = active === button;
     stop();
     if (same) return;
-    const voice = button.closest('.voices');
-    // A due-dose voice must never accompany an overdue or pending confirmation.
-    if (voice || key.disabled) showLight('0', notes[0]);
+    if (key.disabled) showLight('0', notes[0]);
     else setNote(notes[demo.dataset.light]);
     active = button;
     active.setAttribute('aria-pressed', 'true');
@@ -385,7 +383,7 @@ if (demo) {
       const [, buffer] = await Promise.all([context.resume(), loadSound(name, signal)]);
       if (signal.aborted) return;
       button.removeAttribute('aria-busy');
-      play(buffer, voice ? 1 : name === 'morning' ? 5 : 3);
+      play(buffer, name === 'morning' ? 5 : 3);
     } catch {
       if (signal.aborted) return;
       stop();
