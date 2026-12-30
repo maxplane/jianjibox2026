@@ -1,5 +1,8 @@
 // Simplified Chinese source → Traditional Chinese, English, Japanese
 const translations = {
+  "试听提醒声音": ["試聽提醒聲音", "Preview reminder sound", "通知音を試聴"],
+  "停止试听": ["停止試聽", "Stop preview", "試聴を停止"],
+  "浏览器无法播放声音，仍可查看灯光演示。": ["瀏覽器無法播放聲音，仍可查看燈光示範。", "Your browser can’t play the sound. You can still preview the lights.", "音声を再生できません。ライトのデモは引き続きご覧いただけます。"],
   "简记药箱 · JianjiBox｜用药提醒与家庭药箱": ["簡記藥箱 · JianjiBox｜用藥提醒與家庭藥箱", "JianjiBox · Medication reminders for iPhone", "JianjiBox · お薬の通知と家族の薬箱"],
   "简记药箱是一款为 iPhone 设计的用药管理 App。安排家人的用药计划，按时提醒，记录打卡，管理药品余量和有效期。": ["簡記藥箱是一款為 iPhone 設計的用藥管理 App。安排家人的用藥計畫，按時提醒，紀錄打卡，管理藥品餘量和有效期。", "Schedule doses, keep a medication log and track your family’s supplies and expiry dates on iPhone.", "iPhoneで家族のお薬の予定を立て、服用時刻や残量、使用期限を記録できます。"],
   "跳至正文": ["跳至正文", "Skip to content", "本文へ"],

@@ -285,18 +285,83 @@ if (one('.device')) {
   render();
 }
 const demo = one('.demo-box');
-if (demo) {
+if (demo && one('.listen')) {
   const key = one('.confirm-key');
   const modes = all('[data-mode]');
+  const listen = one('.listen');
+  const renderBox = one('.render-box');
+  let context, tone, timer, remaining = 0, session = 0;
+  function updateSound() {
+    const active = Boolean(remaining || tone);
+    listen.setAttribute('aria-pressed', String(active));
+    listen.querySelector('span').textContent = t(active ? '停止试听' : '试听提醒声音');
+  }
+  function silence() {
+    session++;
+    remaining = 0;
+    clearInterval(timer);
+    if (tone) tone.stop();
+    tone = null;
+    updateSound();
+  }
+  function beep() {
+    if (document.hidden || demo.dataset.light === 'off') return silence();
+    // Align both LED masks to each tone, even after a delayed timer tick.
+    for (const light of renderBox.getAnimations({subtree:true})) {
+      if (light.animationName === 'led') light.currentTime = 0;
+    }
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const now = context.currentTime;
+    oscillator.frequency.value = 1040;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(.055, now + .01);
+    gain.gain.linearRampToValueAtTime(0, now + .18);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+      if (tone === oscillator && remaining === 0) silence();
+    };
+    tone = oscillator;
+    oscillator.start();
+    oscillator.stop(now + .19);
+    if (--remaining === 0) clearInterval(timer);
+  }
+  listen.onclick = async () => {
+    if (remaining || tone) return silence();
+    if (demo.dataset.light === 'off') modes[0].click();
+    const current = ++session;
+    try {
+      context ??= new AudioContext();
+      remaining = 5;
+      updateSound();
+      await context.resume();
+      if (current !== session) return;
+      timer = setInterval(beep, 1000);
+      beep();
+    } catch {
+      if (current !== session) return;
+      silence();
+      setNote('浏览器无法播放声音，仍可查看灯光演示。');
+    }
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
+  window.addEventListener('pagehide', silence);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) silence();
+  }).observe(demo);
   let lastNote = '绿灯闪烁，提醒你查看 D4 药格。';
   function setNote(message) {
     lastNote = message;
     one('#light-note').textContent = t(message);
   }
   window.addEventListener('site-language', () => {
+    updateSound();
     setNote(lastNote);
   });
   function showLight(mode, message) {
+    if (mode === 'off') silence();
     demo.dataset.light = mode;
     key.disabled = mode === 'off';
     modes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.mode === mode)));
