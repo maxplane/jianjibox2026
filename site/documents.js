@@ -36,9 +36,9 @@ function addFamilyBanner() {
       <div class="guide-actions"><a class="solid"><span></span> ↗</a><a class="link"><span></span> ↓</a></div>
     </div>
     <div class="guide-photo">
-      <img src="site/story.jpg" alt="" fetchpriority="high">
+      <picture><source type="image/webp" media="(max-width: 820px)" srcset="site/story-small.webp"><source type="image/webp" srcset="site/story.webp"><img src="site/story.jpg" alt="" fetchpriority="high"></picture>
       <figure><div class="render-box">
-        <img src="site/box.jpg" width="1448" height="1086" alt="">
+        <picture><source type="image/webp" media="(max-width: 820px)" srcset="site/box-small.webp"><source type="image/webp" srcset="site/box.webp"><img src="site/box.jpg" width="1448" height="1086" alt=""></picture>
       </div><figcaption></figcaption></figure>
     </div>`;
   banner.querySelector('.guide-copy').prepend(title);
@@ -47,7 +47,7 @@ function addFamilyBanner() {
     fields.forEach((node, i) => { node.textContent = copy[locale][i]; });
     banner.querySelector('.solid').href = 'box.html?lang=' + locale;
     banner.querySelector('.link').href = '#' + 'stej'[locales.indexOf(locale)] + '3';
-    banner.querySelector('.guide-photo > img').alt = t('母女在家中一起查看手机');
+    banner.querySelector('.guide-photo > picture img').alt = t('母女在家中一起查看手机');
     banner.querySelector('.render-box img').alt = t('矩形药盒，七列四行，前方是宽幅确认键');
   }
   translateBanner();

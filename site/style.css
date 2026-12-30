@@ -362,7 +362,7 @@ html:lang(en) .duo h2{letter-spacing:-.02em}
 .guide-actions .link{margin:0;min-height:44px}
 .guide-actions .solid{height:50px;padding-inline:22px}
 .guide-photo{position:relative;padding:0 0 6% 10%}
-.guide-photo>img{display:block;width:100%;aspect-ratio:1.28;object-fit:cover;object-position:60% center;border-radius:clamp(20px,2vw,34px)}
+.guide-photo>picture img{display:block;width:100%;aspect-ratio:1.28;object-fit:cover;object-position:60% center;border-radius:clamp(20px,2vw,34px)}
 .guide-photo figure{position:absolute;left:0;bottom:0;width:45%;border:5px solid var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 9px 24px #39271721}
 .guide-photo .render-box img{display:block;width:100%}
 .guide-photo figcaption{position:absolute;bottom:0;right:0;padding:1px 9px;background:#fffef4ed;color:#534438;font-size:11px;border-radius:9px 0 0}
@@ -371,7 +371,7 @@ html:lang(en) .duo h2{letter-spacing:-.02em}
   .family-guide .guide-copy{display:contents}
   .guide-copy h2{font-size:clamp(27px,7.6vw,40px);margin:-8px 0 0}
   .guide-photo{grid-row:3;padding:0 0 9% 8%}
-  .guide-photo>img{aspect-ratio:2;object-position:60% 37%}
+  .guide-photo>picture img{aspect-ratio:2;object-position:60% 37%}
   .guide-photo figure{width:38%;border-width:3px;border-radius:15px}
   .guide-photo figcaption{position:static;font-size:10px;padding:2px 3px 0;background:var(--paper);text-align:center}
   .guide-copy p{max-width:none;line-height:1.75}
@@ -547,4 +547,18 @@ nav{gap:clamp(12px,1.5vw,26px)}
   .top .get-app span{display:none}
   .top .get-app{font-size:12px}
   .theme-control select{max-width:65px}
+}
+
+/* Keep the JPEG backgrounds above for browsers without typed image-set. */
+picture{display:contents}
+@supports (background-image:image-set(url(x) type("image/webp"))){
+  [data-scene=forest]{--scene:image-set(url(forest.webp) type("image/webp"),url(forest.jpg) type("image/jpeg"))}
+  [data-scene=night]{--scene:image-set(url(night.webp) type("image/webp"),url(night.jpg) type("image/jpeg"))}
+  .render-box::before,.render-box::after{background-image:image-set(url(box.webp) type("image/webp"),url(box.jpg) type("image/jpeg"))}
+  .angle-image{background-image:image-set(url(details.webp) type("image/webp"),url(details.jpg) type("image/jpeg"))}
+  @media(max-width:820px){
+    [data-scene=forest]{--scene:image-set(url(forest-small.webp) type("image/webp"),url(forest.jpg) type("image/jpeg"))}
+    [data-scene=night]{--scene:image-set(url(night-small.webp) type("image/webp"),url(night.jpg) type("image/jpeg"))}
+    .render-box::before,.render-box::after{background-image:image-set(url(box-small.webp) type("image/webp"),url(box.jpg) type("image/jpeg"))}
+  }
 }

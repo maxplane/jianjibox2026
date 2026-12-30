@@ -21,7 +21,26 @@ function preferredLanguage() {
   return (navigator.languages || [navigator.language]).map(matchLocale).find(Boolean) || 'zh-Hans';
 }
 let locale = preferredLanguage();
+// Simplified Chinese lives in the HTML. Load the other languages once on demand.
+let dictionaryPending = false;
+function loadDictionary() {
+  if (locale === 'zh-Hans' || dictionaryPending || typeof translations !== 'undefined') return;
+  dictionaryPending = true;
+  const script = document.createElement('script');
+  script.src = 'site/strings.js?v=10';
+  script.onload = () => {
+    dictionaryPending = false;
+    if (locale !== 'zh-Hans') applyLanguage();
+  };
+  script.onerror = () => {
+    dictionaryPending = false;
+    locale = 'zh-Hans';
+    applyLanguage();
+  };
+  document.head.append(script);
+}
 function t(source) {
+  if (locale === 'zh-Hans' || typeof translations === 'undefined') return source;
   return translations[source]?.[locales.indexOf(locale)-1] ?? source;
 }
 // Capture only the original static copy. Demo controls render their own state.
@@ -31,21 +50,26 @@ while (walker.nextNode()) {
   const node = walker.currentNode;
   const original = node.data;
   const key = original.trim();
-  if (!translations[key] || node.parentElement.closest('select,script,style,.doc-copy')) continue;
-  localize.push(() => { node.data = original.replace(key,t(key)); });
+  if (!key || node.parentElement.closest('select,script,style,.doc-copy')) continue;
+  localize.push(() => {
+    if (translations[key]) node.data = original.replace(key,t(key));
+  });
 }
 for (const attr of ['aria-label','alt','title','content']) {
   for (const el of document.querySelectorAll('['+attr+']')) {
     if (el.closest('.doc-copy')) continue;
     const key = el.getAttribute(attr);
-    if (translations[key]) localize.push(() => el.setAttribute(attr,t(key)));
+    localize.push(() => {
+      if (translations[key]) el.setAttribute(attr,t(key));
+    });
   }
 }
+const links = [];
 for (const a of document.querySelectorAll('a[href]')) {
   const href = a.getAttribute('href');
   if (!/^(index|box|story|features|help|privacy)\.html/.test(href)) continue;
   const [path,anchor] = href.split('#');
-  localize.push(() => {
+  links.push(() => {
     const i = locales.indexOf(locale);
     if (path==='help.html' || path==='privacy.html') {
       const section = /^s\d+$/.test(anchor) ? 'stej'[i]+anchor.slice(1) : ['zh','zh-Hant','en','ja'][i];
@@ -59,7 +83,9 @@ function applyLanguage() {
   document.documentElement.lang = locale;
   languagePicker.value = locale;
   document.querySelector('.language span').textContent = ['简体','繁體','EN','日本語'][locales.indexOf(locale)];
-  localize.forEach(update => update());
+  loadDictionary();
+  if (typeof translations !== 'undefined') localize.forEach(update => update());
+  links.forEach(update => update());
   window.dispatchEvent(new Event('site-language'));
 }
 languagePicker.onchange = () => {
