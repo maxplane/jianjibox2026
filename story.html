@@ -4,6 +4,7 @@
 <title>设计初衷 · 简记药箱 JianjiBox</title><meta name="description" content="简记药箱的标志来自太阳一年的日行迹。了解我们为什么做用药记录、大字模式和打卡确认。"><link rel="canonical" href="https://jianjibox.com/story.html">
 <meta property="og:title" content="设计初衷 · 简记药箱 JianjiBox"><meta property="og:description" content="简记药箱的标志来自太阳一年的日行迹。了解我们为什么做用药记录、大字模式和打卡确认。"><meta property="og:image" content="https://jianjibox.com/site/forest.jpg"><meta property="og:url" content="https://jianjibox.com/story.html">
 <link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=13"><script src="site/language.js?v=13" defer></script><script src="site/app.js?v=8" defer></script>
+<script type="module" src="site/analemma.js?v=1"></script>
 </head>
 <body class="story" data-scene="forest"><a class="skip" href="#main">跳至正文</a>
 <header><div class="wrap top"><a href="index.html" class="brand"><img src="site/mark.png" width="42" height="42" alt="">简记药箱</a><nav id="nav" aria-label="主导航"><a href="index.html">首页</a><a href="features.html">功能介绍</a><a href="box.html">实体药盒</a><a href="story.html" aria-current="page">设计初衷</a><a href="help.html">用户手册</a></nav><label class="theme-control">
@@ -18,7 +19,20 @@
 <p class="lead">妈妈记得药名，女儿记得时间。两个人坐下来，一起核对下周的安排，把能分装的药放进对应的格子。</p>
 <p>我们希望爸妈自己就能看懂提醒、拿到药、按下确认。孩子在外面少一份牵挂，打电话时也能多聊点别的。</p>
 <small>实体药盒 · 概念设计</small></div></section>
-<section class="wrap duo origin"><div class="ribbon"><picture><source type="image/webp" srcset="site/ribbon.webp"><img loading="lazy" src="site/ribbon.png" alt="简记药箱标志，一条从橙黄渐变到蓝色的回环曲线和一颗金色太阳"></picture></div>
+<section class="wrap duo origin"><div class="ribbon"><svg viewBox="0 0 1024 1024" role="img" aria-label="简记药箱标志，一条从橙黄渐变到蓝色的回环曲线和一颗金色太阳" style="width:min(50%,240px);aspect-ratio:1">
+<defs>
+<linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="130" y1="198" x2="883" y2="786">
+<stop stop-color="#ff432e"/><stop offset=".18" stop-color="#ffbf00"/><stop offset=".345" stop-color="#fff0b0"/><stop offset=".415" stop-color="#a6f4d4"/><stop offset=".58" stop-color="#00dbff"/><stop offset=".8" stop-color="#0084ff"/><stop offset="1" stop-color="#2537ff"/>
+</linearGradient>
+<path id="summer-arc" d="M435 400 C316 113 104 181 150 252 C184 308 320 375 435 400"/>
+<path id="winter-arc" d="M435 400 C602 436 768 515 847 661 C934 823 743 905 611 722 C545 635 481 511 435 400"/>
+</defs>
+<path fill="url(#spectrum)" fill-rule="evenodd" d="M454 381 C326 64 67 165 121 260 C164 332 301 390 415 418 C455 521 520 676 582 749 C758 968 995 833 872 635 C781 488 608 412 454 381 Z
+M389 357 C309 193 145 196 179 244 C209 288 299 333 389 357 Z
+M478 435 C624 475 759 544 816 679 C883 807 734 831 643 697 C576 612 513 498 478 435 Z"/>
+<g id="annual-sun" transform="translate(711 517)"><circle r="62" fill="#ffca00"/></g>
+</svg>
+</div>
 <div><h2>日复一日，岁岁安康</h2><p>在同一个地方，每天上午 8 点记下太阳的位置。过了一年，把这些点连起来，就能看到一条像「8」字的曲线，叫作日行迹。</p>
 <p>这条曲线也像无穷大的符号 ∞。我们把它画进简记药箱的标志，把当天的太阳留在彩带上。愿每个人都能长久健康。</p></div></section>
 <section class="wrap duo">
