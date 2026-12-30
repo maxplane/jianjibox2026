@@ -70,7 +70,6 @@ const translations = {
   "如何在手机上使用？": ["如何在手機上使用？", "How can I use it on my phone?", "スマートフォンで使うには？"],
   "简记药箱面向 iOS 17 及以上版本。本站提供交互预览，不会创建系统提醒或保存真实用药记录。关于获取 App 的问题，欢迎": ["簡記藥箱面向 iOS 17 及以上版本。本站提供互動預覽，不會創建系統提醒或儲存真實用藥紀錄。關於獲取 App 的問題，歡迎", "JianjiBox is designed for iOS 17 or later. This demo doesn’t save your data or schedule notifications. For availability, please ", "iOS 17以降に対応予定です。デモでは通知の設定や記録の保存は行いません。配信については"],
   "联系开发者": ["聯絡開發者", "Contact the developer", "開発者に連絡"],
-  "简记药箱 · iPhone": ["簡記藥箱 · iPhone", "JianjiBox · iPhone", "JianjiBox · iPhone"],
   "下载简记药箱": ["下載簡記藥箱", "Get JianjiBox", "JianjiBoxをダウンロード"],
   "App 暂未上架。现在可以用网页里的示例试试打卡。": ["App 暫未上架。現在可以用網頁裡的示例試試打卡。", "The app isn’t on the App Store yet. You can try it here with sample data.", "App Storeでの配信はまだ始まっていません。サンプルデータで操作を試せます。"],
   "在线体验 →": ["在線體驗 →", "Try the demo →", "デモを試す →"],

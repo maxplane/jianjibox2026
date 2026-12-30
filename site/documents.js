@@ -41,7 +41,6 @@ function addFamilyBanner() {
         <img src="site/box.jpg" width="1448" height="1086" alt="">
       </div><figcaption></figcaption></figure>
     </div>`;
-  title.classList.add('tag');
   banner.querySelector('.guide-copy').prepend(title);
   const fields = banner.querySelectorAll('h2,p,.guide-actions span,figcaption');
   function translateBanner() {
