@@ -317,7 +317,7 @@ if (demo) {
   async function loadSound(name, signal) {
     if (cache.has(name)) return cache.get(name);
     if (name === 'morning') return morning();
-    const response = await fetch('site/audio/' + name + '.mp3', {signal});
+    const response = await fetch('/site/audio/' + name + '.mp3', {signal});
     if (!response.ok) throw new Error('Audio unavailable');
     const buffer = await context.decodeAudioData(await response.arrayBuffer());
     cache.set(name, buffer);

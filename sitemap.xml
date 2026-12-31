@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jianjibox.com/</loc></url>
+  <url><loc>https://jianjibox.com/zh-Hant/</loc></url>
+  <url><loc>https://jianjibox.com/en/</loc></url>
+  <url><loc>https://jianjibox.com/ja/</loc></url>
   <url><loc>https://jianjibox.com/features.html</loc></url>
+  <url><loc>https://jianjibox.com/zh-Hant/features.html</loc></url>
+  <url><loc>https://jianjibox.com/en/features.html</loc></url>
+  <url><loc>https://jianjibox.com/ja/features.html</loc></url>
   <url><loc>https://jianjibox.com/box.html</loc></url>
+  <url><loc>https://jianjibox.com/zh-Hant/box.html</loc></url>
+  <url><loc>https://jianjibox.com/en/box.html</loc></url>
+  <url><loc>https://jianjibox.com/ja/box.html</loc></url>
   <url><loc>https://jianjibox.com/story.html</loc></url>
+  <url><loc>https://jianjibox.com/zh-Hant/story.html</loc></url>
+  <url><loc>https://jianjibox.com/en/story.html</loc></url>
+  <url><loc>https://jianjibox.com/ja/story.html</loc></url>
   <url><loc>https://jianjibox.com/help.html</loc></url>
+  <url><loc>https://jianjibox.com/zh-Hant/help.html</loc></url>
+  <url><loc>https://jianjibox.com/en/help.html</loc></url>
+  <url><loc>https://jianjibox.com/ja/help.html</loc></url>
   <url><loc>https://jianjibox.com/privacy.html</loc></url>
+  <url><loc>https://jianjibox.com/zh-Hant/privacy.html</loc></url>
+  <url><loc>https://jianjibox.com/en/privacy.html</loc></url>
+  <url><loc>https://jianjibox.com/ja/privacy.html</loc></url>
 </urlset>

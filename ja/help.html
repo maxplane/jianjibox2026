@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>服薬通知の設定・記録の取り消し・履歴の確認｜JianjiBoxマニュアル</title>
+<meta name="description" content="お薬の登録、服薬通知の時刻変更、記録の取り消し、履歴の確認、レポート出力、バックアップや機種変更の手順を説明します。">
+<!-- search -->
+<link rel="canonical" href="https://jianjibox.com/ja/help.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://jianjibox.com/help.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://jianjibox.com/zh-Hant/help.html">
+<link rel="alternate" hreflang="en" href="https://jianjibox.com/en/help.html">
+<link rel="alternate" hreflang="ja" href="https://jianjibox.com/ja/help.html">
+<link rel="alternate" hreflang="x-default" href="https://jianjibox.com/help.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JianjiBox">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="服薬通知の設定・記録の取り消し・履歴の確認｜JianjiBoxマニュアル">
+<meta property="og:description" content="お薬の登録、服薬通知の時刻変更、記録の取り消し、履歴の確認、レポート出力、バックアップや機種変更の手順を説明します。">
+<meta property="og:url" content="https://jianjibox.com/ja/help.html">
+<meta property="og:image" content="https://jianjibox.com/site/guide-family.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://jianjibox.com/ja/help.html", "name": "服薬通知の設定・記録の取り消し・履歴の確認｜JianjiBoxマニュアル", "description": "お薬の登録、服薬通知の時刻変更、記録の取り消し、履歴の確認、レポート出力、バックアップや機種変更の手順を説明します。", "inLanguage": "ja", "image": "https://jianjibox.com/site/guide-family.webp", "isPartOf": {"@id": "https://jianjibox.com/#website"}}]}</script>
+<!-- /search -->
+<link rel="icon" href="/site/mark.png"><link rel="stylesheet" href="/site/style.css?v=21"><script src="/site/strings.js?v=22" defer></script><script src="/site/language.js?v=22" defer></script><script src="/site/app.js?v=21" defer></script>
+<script src="/site/documents.js?v=16" defer></script>
+<style>
+.table-wrap { overflow-x: auto; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .card { padding: 20px 24px; }
+  .container { max-width: 100%; padding: 18px 24px 48px; }
+}
+</style>
+</head>
+<body class="document help" data-scene="forest"><a class="skip" href="#main">本文へ</a>
+<header><div class="wrap top"><a href="./" class="brand"><img src="/site/mark.png" width="42" height="42" alt="">JianjiBox</a><nav id="nav" aria-label="メインナビゲーション"><a href="./">ホーム</a><a href="features.html">機能</a><a href="box.html">ピルボックス</a><a href="story.html">開発のきっかけ</a><a href="help.html" aria-current="page">使い方</a></nav><label class="theme-control">
+<span aria-hidden="true" class="theme-symbol"></span>
+<select id="theme" aria-label="サイトのテーマ">
+<option value="auto">自動</option><option value="forest">森</option><option value="night">星空</option>
+</select></label><label class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><span aria-hidden="true"></span><select id="language" aria-label="言語を選択"><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="en" value="en">English</option><option selected lang="ja" value="ja">日本語</option></select></label><a class="get-app" href="#download"><strong>JianjiBoxを試す</strong></a><button id="menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
+<main id="main">
+<section class="cover photo-cover guide-banner">
+  <picture class="cover-image">
+    <source media="(max-width: 900px)" srcset="/site/guide-family-small.webp">
+    <img src="/site/guide-family.webp" width="2060" height="764" alt="" fetchpriority="high">
+  </picture>
+  <div class="wrap cover-inner doc-title"><div class="cover-copy guide-copy"><h1>使い方</h1><p>最初の通知の設定から、家族の記録の確認まで。</p></div></div>
+</section>
+<div class="wrap guide-results" aria-live="polite"></div>
+<div class="container wrap">
+<details class="doc-index" open><summary>目次</summary><div><a href="#j1">1. 最初の通知を設定する</a><a href="#j2">2. 薬とロットの管理</a><a href="#j3">3. お薬プランを編集する</a><a href="#j4">4. ピルボックスを接続する</a><a href="#j5">5. 「今日」のカードの見方</a><a href="#j6">6. お薬を飲んだら</a><a href="#j7">7. 記録を見る・書き出す</a><a href="#j8">8. 表示と通知を調整する</a><a href="#j9">9. 家族を追加する</a><a href="#j10">10. バックアップと機種変更</a><a href="#j11">11. よくある質問</a></div><a href="#main">先頭に戻る ↑</a></details>
+<div class="doc-copy">
+<!-- BEGIN GENERATED SECTIONS（由 scripts/generate_help_html.py 生成，勿手改） -->
+
+<!-- ========== 简体中文 ========== -->
+
+<div id="zh" lang="zh-Hans" hidden>
+    <p class="update-date">JianjiBox 0.6.10</p>
+    <div class="toc"><h2>目录</h2>
+    <a href="#s1">1. 第一次设置提醒</a>
+    <a href="#s2">2. 药品、批次和库存</a>
+    <a href="#s3">3. 设置和修改用药计划</a>
+    <a href="#s4">4. 连接实体药盒</a>
+    <a href="#s5">5. 看懂今日卡片</a>
+    <a href="#s6">6. 打卡、确认和撤回</a>
+    <a href="#s7">7. 查记录和导出报告</a>
+    <a href="#s8">8. 调整显示和通知</a>
+    <a href="#s9">9. 给家人安排用药</a>
+    <a href="#s10">10. 备份、换手机和重置</a>
+    <a href="#s11">11. 常见问题</a>
+    </div>
+
+    <div class="card" id="s1"><h2>1. 第一次设置提醒</h2>
+    <p>简记药箱可免费下载，所有功能均可使用。先把药品加到「家庭药箱」，再为自己或家人建一份「用药计划」。只想用手机提醒，选择「仅 APP」即可。</p>
+    <h3>以每天早上 8 点提醒为例</h3>
+    <ul>
+    <li>打开「药箱」→「家庭药箱」，点右上角「＋」。填好药品名称、数量和有效期，点「保存」。</li>
+    <li>切换到「用药计划」，点「＋」，核对用药人，填写计划名称并创建。</li>
+    <li>打开计划，点「＋」→「从家庭药箱选择药品」。选择批次，填入每次用量，选择「每天」，把时间设为 8:00。</li>
+    <li>保存后，打开「今日」查看用药卡片。系统询问是否允许通知时，点「允许」即可在锁屏时收到提醒。</li>
+    </ul>
+    <p>想再看一遍操作演示，打开「设置」→「重新观看引导」。</p>
+    <p>点底部的「设置」→「用户手册」，可随时查阅本手册。</p></div>
+
+    <div class="card" id="s2"><h2>2. 药品、批次和库存</h2>
+    <h3>添加药品</h3>
+    <p>可以拍摄药品包装，也可以手动输入。保存前，逐项核对药名、规格、数量单位和有效期。「自定义名」可以填商品名，便于区分同一种药的不同批次。</p>
+    <h3>又买了一盒同样的药</h3>
+    <p>打开原来的药品，点「添加批次」，填写这次买到的数量和有效期。若从「＋」添加时看到「已有同名药品」，先核对包装上的药名和规格，再决定是否添加为新批次。</p>
+    <p>搜索时可以输入药品名称或批次的自定义名称。没有自定义名称的批次按编号区分。要核对谁在用这款药，点开使用人查看详情。</p>
+    <h3>核对余量</h3>
+    <p>实际余量有变化时，打开对应批次修改数量。创建计划、分配药格、暂停提醒都不会扣减库存。打卡完成后，系统按本次用量扣减库存。指定批次不足时只扣现有数量，过期批次不扣减。</p>
+    <div class="warn">如果卡片提示批次已过期或库存不足，请核对手边的药品。在计划中打开这条用药，选择可用批次。</div>
+    <h3>删除批次</h3>
+    <p>有余量也可以删除。删除前，核对弹窗中列出的关联提醒。删除最后一批时，药品从药箱移除，已建的计划保留。打卡记录默认保留，也可按提示一并删除。删除历史记录不会恢复库存。</p></div>
+
+    <div class="card" id="s3"><h2>3. 设置和修改用药计划</h2>
+    <p>一份计划属于一位家人，可以包含多种药品。只填名称时，列表显示「暂无用药」。打开计划后点「＋」添加第一种药。</p>
+    <h3>同一种药每天用几次</h3>
+    <p>在「设置用药要求和提醒时间」里填写用量和时间。需要多次提醒时，点「添加用药时间」。每次的用量和用药要求都可以单独设置。按周用药时，勾选需要提醒的日子。</p>
+    <p>不同药品可以设置不同的开始和结束日期。只想暂停其中一种，打开这条用药进行操作。</p>
+    <h3>改时间后，今天怎么提醒？</h3>
+    <p>打开计划，点药品，修改时间并保存。如果出现生效日期选项，按需要选择「从今天开始」或「从明天开始」。当天已全部打卡的药品，新时间从下一个用药日生效。</p>
+    <p>使用实体药盒时，保存后 App 会自动同步最新安排。调整了药品或时间，请按新安排核对盒内的药。</p></div>
+
+    <div class="card" id="s4"><h2>4. 连接实体药盒</h2>
+    <p>打开「药箱」→「实体药盒」，点右上角「＋」。让药盒通电，打开手机蓝牙，并允许 App 访问本地网络。</p>
+    <h3>第一次连接</h3>
+    <ul>
+    <li>已接入同一 Wi-Fi 的药盒可以从发现列表添加。核对设备尾号，避免选错。</li>
+    <li>添加新药盒或刚重置的药盒时，把手机靠近药盒，点「开始扫描」，选择对应设备。按提示选择 Wi-Fi 并输入密码。</li>
+    <li>显示「正在加入」时，保持药盒通电并等候连接结果。完成后在「我的药盒」查看设备。</li>
+    </ul>
+    <h3>选择药格</h3>
+    <p>在计划中打开用药，选择「实体药盒」，再选药盒和可用行。列对应星期，行对应用药时间。一天有多个时间时，核对各次分配的行。没有合适的空位，可以先选「仅 APP」。</p>
+    <h3>查找和管理药盒</h3>
+    <p>点药盒名称可改名，点灯泡可让药盒闪灯。手机和药盒接入同一局域网时，App 优先通过局域网同步。外出时，查看云朵图标判断远程连接状态。</p>
+    <p>打开「设置 → 提醒与角标」，可分别开启药盒确认通知和离线 30 分钟提醒。两项都需要远程同步。关闭远程同步后，如需重新开启，请打开蓝牙并靠近药盒。</p>
+    <p>在设备详情里可检查「固件升级」。升级期间保持通电。某一格的灯损坏时，在「药格管理」中点「标记灯坏」，修好后点「恢复可用」。「复位药格」只处理选中的药格。</p>
+    <h3>清空提醒</h3>
+    <p>「清空本计划药格」会释放这份计划的药格，并暂停计划内的提醒，包括仅由手机提醒的药品。「清空这台药盒的排期」影响这台药盒关联的所有计划。清空后库存数字不变，请自行取出药品。</p></div>
+
+    <div class="card" id="s5"><h2>5. 看懂今日卡片</h2>
+    <p>「今日」按时间排列用药卡片。卡片上有药名、用量和用药要求。使用实体药盒时，药盒名称旁的编号告诉你要打开哪一格。</p>
+    <h3>圆点的颜色</h3>
+    <ul>
+    <li>绿色表示已到提醒时间。</li>
+    <li>橙色表示已打卡，正在等待确认。</li>
+    <li>红色表示已超时，仍需处理。</li>
+    </ul>
+    <p>这是默认灯色。如果改过药盒灯色，卡片会跟随设置。药盒名称前的圆点会闪烁，按钮底色保持稳定。</p>
+    <h3>点了「稍后提醒」后</h3>
+    <p>15 分钟后手机会再次提醒，每次用药最多可推迟两次。比如 早上 8 点选了「稍后提醒」，8:10 从灵动岛回到「今日」，在默认设置下会看到绿色的「稍后」和闪烁的绿点。超过药盒设定的时限后，卡片显示「已超时」。</p></div>
+
+    <div class="card" id="s6"><h2>6. 打卡、确认和撤回</h2>
+    <h3>仅用手机提醒</h3>
+    <p>点卡片，选择「打卡」，本次用药就会记入「记录」。误操作时，如果页面提供「撤回打卡」，可以撤回，已扣的数量会加回原批次。</p>
+    <h3>使用实体药盒</h3>
+    <p>在手机上打卡后，卡片显示「等待确认」。可以按药盒上的确认键，也可以点卡片上的「等待确认」→「确认已完成」。确认前如需撤回，点「撤回打卡(退回原来状态)」。</p>
+    <div class="warn">确认打卡后无法撤回。「等待确认」期间暂不扣库存，也不会显示在打卡记录里。</div>
+    <h3>同时处理多项</h3>
+    <p>先核对卡片上的药名、时间和用量。「一键打卡」处理当前可打卡的项目，「一键确认」处理正在等待确认的项目。只完成了其中几项时，请逐张操作。</p>
+    <h3>这次没有用药</h3>
+    <p>有意略过一次，选「跳过」。超时后发现忘了用药，可以选「忘记」。这两种记录都不扣库存。</p></div>
+
+    <div class="card" id="s7"><h2>7. 查记录和导出报告</h2>
+    <p>打开「记录」，在「打卡记录」里选择日期。点开一条记录，可核对计划时间、实际打卡时间和确认方式。如果用过药却忘了打卡，打开当天的记录，查看是否可以「补记」。</p>
+    <h3>按时、提前和延后</h3>
+    <p>按打卡时间与计划时间的差值计算。前后 30 分钟以内算按时，超过 30 分钟分别记为提前或延后。「用药统计」可以查看一段时间内的完成情况。</p>
+    <h3>导出 PDF</h3>
+    <p>点「导出记录」，选择一位家人、日期范围和要包含的内容，再点「生成并导出 PDF 报告」。每份报告最多包含一年的记录。分享前请核对报告中的个人信息。</p></div>
+
+    <div class="card" id="s8"><h2>8. 调整显示和通知</h2>
+    <p>打开「设置」→「外观与显示」。想放大卡片和按钮，打开「大字模式」。只想调字号，选择「文字大小」。</p>
+    <p>点「背景主题」可预览晨露、日出、樱花、黄石、极光、星空、森林和午夜。「显示模式」可以选择亮色、暗色或跟随系统。</p>
+    <h3>提醒与角标</h3>
+    <p>在「设置」→「提醒与角标」里可以隐藏锁屏上的药品名称、设置角标和低库存提醒。开启智能偏移提醒后，通知时间会在设定范围内前后浮动。希望按设定时刻收到通知时，请关闭此项。</p></div>
+
+    <div class="card" id="s9"><h2>9. 给家人安排用药</h2>
+    <p>在「药箱」点左上角的家人图标，进入「家人与计划」。点「＋」添加家人，输入便于辨认的昵称。一个家庭最多可有 6 位成员。</p>
+    <p>家人共用家庭药箱。为家人创建计划时，请核对用药人和批次。更改药盒设置前，也请确认哪些家人正在使用这台药盒。</p></div>
+
+    <div class="card" id="s10"><h2>10. 备份、换手机和重置</h2>
+    <h3>备份和恢复</h3>
+    <p>由家庭管理员在「设置」→「数据安全」中导出备份。可以在「iCloud」中设置备份，或在「本地数据备份」中导出文件。使用加密备份时请保管好密码。</p>
+    <div class="warn">导入备份会替换当前手机上的数据。导入前先备份，核对备份日期和内容。恢复后，请检查手机上的计划和实体药盒的安排是否一致。</div>
+    <h3>换手机使用药盒</h3>
+    <p>同一台药盒一次只能绑定一部手机。在原手机备份数据，打开药盒详情，选择「重置并解绑」。在新手机恢复备份后，重新添加药盒，并为需要药盒提醒的用药选择位置。</p>
+    <h3>原手机已无法使用</h3>
+    <p>支持长按重置的药盒空闲时，按住确认键约 20 秒，看到第一排蓝灯闪烁后松手。重置会清除药盒的网络设置、绑定和排期。请重新配网。</p>
+    <p>若列表中还留有旧设备，打开详情，展开「已手动重置或无法连接？」，选择「仅从本机移除」。关联的用药改为仅 App 提醒，打卡记录和库存保留。离线移除无法清除盒内原有排期，药盒仍可能响铃。</p></div>
+
+    <div class="card" id="s11"><h2>11. 常见问题</h2>
+    <h3>需要购买实体药盒吗？</h3>
+    <p>只用 iPhone 就可以设置提醒、打卡和查记录。在用药计划里选「仅 APP」，药品可以继续放在原包装里。</p>
+    <h3>一家人能共用一个药箱吗？</h3>
+    <p>最多 6 位家人可以共用一个家庭药箱。每个人有自己的用药计划，添加药品时可以按批次区分余量和有效期。</p>
+    <h3>记不清早上有没有吃药，怎么办？</h3>
+    <p>打开「记录」，选今天的日期，查看打卡时间。没有记录也可能是忘了打卡。先核对实际用药情况，再决定下一步。</p>
+    <h3>刚才点错了，能撤回吗？</h3>
+    <p>仅用 App 时，查看记录里是否有「撤回打卡」。配合药盒时，可以在「等待确认」期间撤回，确认后无法撤回。</p>
+    <h3>提醒响了，正在开会怎么办？</h3>
+    <p>选「稍后提醒」，手机会在 15 分钟后再提醒一次。每次最多推迟两次。</p>
+    <h3>出门后，能看到爸妈的打卡吗？</h3>
+    <p>用你的手机绑定药盒，开启远程同步。手机和药盒都联网时，爸妈按键确认后，你就能查看打卡记录。</p>
+    <h3>断网了，药盒还能提醒吗？</h3>
+    <p>提前同步计划，保持药盒通电、时间准确。断网时仍能按已保存的计划亮灯，确认记录会在恢复连接后同步。</p>
+    <h3>药品都适合提前分装吗？</h3>
+    <p>先看药品说明书。需保留原包装或有特殊储存要求的药品，可以选择「仅 APP」提醒。</p>
+    <h3>锁屏上能隐藏药名吗？</h3>
+    <p>可以。在「设置 → 提醒与角标」中隐藏药名，锁屏上仍会显示用药提醒。</p>
+    <h3>为什么打卡后还在等待确认？</h3>
+    <p>配合药盒时，先在手机上打卡会保留时间。按药盒确认键或在卡片上确认完成后，才会计入记录并扣减库存。</p>
+    <h3>分好药后，库存为什么没有减少？</h3>
+    <p>药格里的药也算在家庭库存里。分药只记录放在哪一格，实际用药打卡完成后才扣减。</p>
+    <h3>换药盒后，原来的计划还在吗？</h3>
+    <p>解绑后，相关提醒转为仅 App，历史记录保留。绑定新药盒后，重新分配药格，核对药品和时间再同步。</p>
+    <h3>手机没收到提醒，先查哪里？</h3>
+    <p>打开「设置」→「提醒与角标」，检查系统通知是否开启，再核对计划是否启用、今天是否为用药日。手机处于专注模式时，也请检查允许通知的 App。</p>
+    <h3>家里能连接，出门却显示离线？</h3>
+    <p>先确认药盒通电、家中 Wi-Fi 能上网。再检查手机的蜂窝数据和药盒的云端连接。即使云端暂时连不上，在家也能通过局域网操作。</p>
+    <h3>已确认，药盒还在闪灯怎么办？</h3>
+    <p>核对正在闪灯的药盒和编号，看看同一时间是否还有其他提醒。若记录中已经有这次用药，请勿重复打卡。让手机和药盒恢复连接，再查看同步结果。</p>
+    <h3>App 卡住或意外退出，怎样反馈？</h3>
+    <p>重新打开 App，进入「设置」→「数据安全」→「卡顿与崩溃」，查找对应时间的记录。提交前请检查内容，并附上当时的操作步骤。</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 繁體中文 ========== -->
+
+<div id="zh-Hant" lang="zh-Hant" hidden>
+    <p class="update-date">JianjiBox 0.6.10</p>
+    <div class="toc"><h2>目錄</h2>
+    <a href="#t1">1. 第一次設定提醒</a>
+    <a href="#t2">2. 藥品、批次和庫存</a>
+    <a href="#t3">3. 設定和修改用藥計畫</a>
+    <a href="#t4">4. 連線實體藥盒</a>
+    <a href="#t5">5. 看懂今日卡片</a>
+    <a href="#t6">6. 打卡、確認和撤回</a>
+    <a href="#t7">7. 查記錄和匯出報告</a>
+    <a href="#t8">8. 調整顯示和通知</a>
+    <a href="#t9">9. 給家人安排用藥</a>
+    <a href="#t10">10. 備份、換手機和重置</a>
+    <a href="#t11">11. 常見問題</a>
+    </div>
+
+    <div class="card" id="t1"><h2>1. 第一次設定提醒</h2>
+    <p>簡記藥箱可免費下載，所有功能皆可使用。先把藥品加到「家庭藥箱」，再為自己或家人建一份「用藥計畫」。只想用手機提醒，選擇「僅使用 App」即可。</p>
+    <h3>以每天早上 8 點提醒為例</h3>
+    <ul>
+    <li>開啟「藥箱」→「家庭藥箱」，點右上角「＋」。填好藥品名稱、數量和有效期，點「儲存」。</li>
+    <li>切換到「用藥計畫」，點「＋」，核對用藥人，填寫計畫名稱並創建。</li>
+    <li>開啟計畫，點「＋」→「從家庭藥箱選擇藥品」。選擇批次，填入每次用量，選擇「每天」，把時間設為 8:00。</li>
+    <li>儲存後，開啟「今日」查看用藥卡片。要在鎖定畫面時收到提醒，請在系統詢問時允許通知。</li>
+    </ul>
+    <p>想再看一遍操作示範，開啟「設定」→「重新觀看導覽」。</p>
+    <p>點選底部的「設定」→「使用者手冊」，可隨時查閱本手冊。</p></div>
+
+    <div class="card" id="t2"><h2>2. 藥品、批次和庫存</h2>
+    <h3>新增藥品</h3>
+    <p>可以拍攝藥品包裝，也可以手動輸入。儲存前，逐項核對藥名、規格、數量單位和有效期。「自訂名稱」可以填商品名，便於區分同一種藥的不同批次。</p>
+    <h3>又買了一盒同樣的藥</h3>
+    <p>開啟原來的藥品，點「新增批次」，填寫這次買到的數量和有效期。若從「＋」新增時看到「已有同名藥品」，先核對包裝上的藥名和規格，再決定是否新增為新批次。</p>
+    <p>搜尋時可以輸入藥品名稱或批次的自訂名稱。沒有自訂名稱的批次按編號區分。要核對誰在用這款藥，點開使用人查看詳情。</p>
+    <h3>核對餘量</h3>
+    <p>實際餘量有變化時，開啟對應批次修改數量。創建計畫、分配藥格、暫停提醒都不會扣減庫存。完成用藥記錄後，庫存會扣除這次的用量。指定批次不足時只扣現有數量，過期批次不扣減。</p>
+    <div class="warn">如果卡片提示批次已過期或庫存不足，請核對手邊的藥品。在計畫中開啟這條用藥，選擇可用批次。</div>
+    <h3>刪除批次</h3>
+    <p>有餘量也可以刪除。刪除前，核對對話框中列出的關聯提醒。刪除最後一批時，藥品從藥箱移除，已建的計畫保留。用藥記錄預設保留，也可按提示一並刪除。刪除歷史記錄不會恢復庫存。</p></div>
+
+    <div class="card" id="t3"><h2>3. 設定和修改用藥計畫</h2>
+    <p>一份計畫屬於一位家人，可以包含多種藥品。只填名稱時，清單顯示「暫無用藥」。開啟計畫後點「＋」新增第一種藥。</p>
+    <h3>同一種藥每天用幾次</h3>
+    <p>在「設定用藥要求和提醒時間」裡填寫用量和時間。點「新增用藥時間」可再加一次。每次的用量和用藥要求都可以單獨設定。按週用藥時，勾選需要提醒的星期幾。</p>
+    <p>不同藥品可以設定不同的開始和結束日期。只想暫停其中一種，開啟這條用藥進行操作。</p>
+    <h3>改時間後，今天怎麼提醒？</h3>
+    <p>開啟計畫，點藥品，修改時間並儲存。如果出現生效日期選項，按需要選擇「從今天開始」或「從明天開始」。當天已全部打卡的藥品，新時間從下一個用藥日生效。</p>
+    <p>使用實體藥盒時，儲存後 App 會自動同步最新安排。調整了藥品或時間，請按新安排核對盒內的藥。</p></div>
+
+    <div class="card" id="t4"><h2>4. 連線實體藥盒</h2>
+    <p>開啟「藥箱」→「實體藥盒」，點右上角「＋」。讓藥盒通電，開啟手機藍牙，並允許 App 存取本機網路。</p>
+    <h3>第一次連線</h3>
+    <ul>
+    <li>已接入同一 Wi-Fi 的藥盒可以從發現清單新增。核對裝置尾號，避免選錯。</li>
+    <li>新藥盒或剛重置的藥盒，請靠近手機，點「開始掃描」，選擇對應裝置。按提示選擇 Wi-Fi 並輸入密碼。</li>
+    <li>顯示「正在加入」時，保持藥盒通電並等候連線結果。完成後在「我的藥盒」查看裝置。</li>
+    </ul>
+    <h3>選擇藥格</h3>
+    <p>在計畫中開啟用藥，選擇「實體藥盒」，再選藥盒和可用行。直欄對應星期，橫列對應用藥時間。一天有多個時間時，核對各次分配的行。沒有合適的空位，可以先選「僅使用 App」。</p>
+    <h3>查找和管理藥盒</h3>
+    <p>點藥盒名稱可改名，點燈泡可讓藥盒閃燈。手機和藥盒接入同一區域網路時，App 優先透過區域網路同步。外出時，可從雲朵圖示確認遠端連線狀態。</p>
+    <p>在「設定 → 提醒與標示」可分別開啟藥盒確認通知與離線 30 分鐘提醒。兩項都需要遠端同步。關閉遠端同步後，如需重新開啟，請打開藍牙並靠近藥盒。</p>
+    <p>在裝置詳細資訊中可檢查「韌體升級」。升級期間保持通電。某一格的燈損壞時，在「藥格管理」中點「標記燈壞」，修好後點「恢復可用」。「復位藥格」只處理選中的藥格。</p>
+    <h3>清空提醒</h3>
+    <p>「清空本計畫藥格」會釋放這份計畫的藥格，並暫停計畫內的提醒，包括僅由手機提醒的藥品。「清空這台藥盒的排期」影響這台藥盒關聯的所有計畫。清空後庫存數字不變，請自行取出藥品。</p></div>
+
+    <div class="card" id="t5"><h2>5. 看懂今日卡片</h2>
+    <p>「今日」按時間排列用藥卡片。卡片上有藥名、用量和用藥要求。使用實體藥盒時，藥盒名稱旁的編號告訴你要開啟哪一格。</p>
+    <h3>圓點的顏色</h3>
+    <ul>
+    <li>綠色表示已到提醒時間。</li>
+    <li>橙色表示已打卡，正在等待確認。</li>
+    <li>紅色表示已超時，仍需處理。</li>
+    </ul>
+    <p>這是預設燈色。如果改過藥盒燈色，卡片會跟隨設定。藥盒名稱前的圓點會閃爍，按鈕底色保持穩定。</p>
+    <h3>點了「稍後提醒」後</h3>
+    <p>15 分鐘後手機會再次提醒，每次用藥最多可推遲兩次。比如 8:00 點了「稍後提醒」，8:10 從Dynamic Island回到「今日」，在預設設定下會看到綠色的「稍後」和閃爍的綠點。超過藥盒設定的時限後，卡片顯示「已超時」。</p></div>
+
+    <div class="card" id="t6"><h2>6. 打卡、確認和撤回</h2>
+    <h3>僅用手機提醒</h3>
+    <p>點卡片，選擇「記錄」即可儲存這次用藥。誤操作時，如果頁面提供「撤回打卡」，可以撤回，已扣的數量會加回原批次。</p>
+    <h3>使用實體藥盒</h3>
+    <p>在手機上打卡後，卡片顯示「等待確認」。可以按藥盒上的確認鍵，也可以點卡片上的「等待確認」→「確認已完成」。確認前如需撤回，點「撤回打卡(回到原本狀態)」。</p>
+    <div class="warn">確認打卡後無法撤回。「等待確認」期間暫不扣庫存，也不會顯示在用藥記錄裡。</div>
+    <h3>同時處理多項</h3>
+    <p>先核對卡片上的藥名、時間和用量。「一鍵記錄」處理目前可打卡的項目，「一鍵確認」處理正在等待確認的項目。只完成了其中幾項時，請逐張操作。</p>
+    <h3>這次沒有用藥</h3>
+    <p>有意略過一次，選「跳過」。超時後發現忘了用藥，可以選「忘記」。這兩種記錄都不扣庫存。</p></div>
+
+    <div class="card" id="t7"><h2>7. 查記錄和匯出報告</h2>
+    <p>開啟「記錄」，點選日期。點開一條記錄，可核對計畫時間、實際打卡時間和確認方式。用過藥卻忘了記錄時，可在支援補記的項目中點「補記」。</p>
+    <h3>按時、提前和延後</h3>
+    <p>按打卡時間與計畫時間的差值計算。前後 30 分鐘以內算按時，超過 30 分鐘分別記為提前或延後。「用藥統計」可以查看一段時間內的完成情況。</p>
+    <h3>匯出 PDF</h3>
+    <p>點「匯出記錄」，選擇一位家人、日期範圍和要包含的內容，再點「生成並匯出 PDF 報告」。每份報告最多包含一年的記錄。分享前請核對報告中的個人資訊。</p></div>
+
+    <div class="card" id="t8"><h2>8. 調整顯示和通知</h2>
+    <p>開啟「設定」→「外觀與顯示」。想放大卡片和按鈕，開啟「大字模式」。只想調字級，選擇「文字大小」。</p>
+    <p>點「背景主題」可預覽晨露、日出、櫻花、黃石、極光、星空、森林和午夜。「顯示模式」可以選擇亮色、暗色或跟隨系統。</p>
+    <h3>提醒與標示</h3>
+    <p>在「設定」→「提醒與標示」裡可以隱藏鎖定畫面上的藥品名稱、設定標示和低庫存提醒。開啟智慧偏移後，通知時間會在設定範圍內前後浮動。希望按設定時刻收到通知時，請關閉此項。</p></div>
+
+    <div class="card" id="t9"><h2>9. 給家人安排用藥</h2>
+    <p>在「藥箱」點左上角的家人圖示，進入「家人與計畫」。點「＋」新增家人，輸入便於辨認的暱稱。一個家庭最多可有 6 位成員。</p>
+    <p>家人共用家庭藥箱。為家人建立計畫時，請核對用藥人和批次。更改藥盒設定前，也請確認哪些家人正在使用這台藥盒。</p></div>
+
+    <div class="card" id="t10"><h2>10. 備份、換手機和重置</h2>
+    <h3>備份與還原</h3>
+    <p>請由家庭管理員在「設定」→「資料安全」中匯出備份。可以在「iCloud」中設定備份，或在「本地資料備份」中匯出檔案。使用加密備份時請保管好密碼。</p>
+    <div class="warn">匯入備份會替換目前手機上的資料。匯入前先備份，核對備份日期和內容。恢復後，請檢查手機上的計畫和實體藥盒的安排是否一致。</div>
+    <h3>換手機使用藥盒</h3>
+    <p>同一台藥盒一次只能綁定一部手機。在原手機備份資料，開啟藥盒詳情，選擇「重置並解除綁定」。在新手機還原備份後，重新新增藥盒，並為需要藥盒提醒的用藥選擇位置。</p>
+    <h3>原手機已無法使用</h3>
+    <p>支援長按重置的藥盒空閒時，按住確認鍵約 20 秒，看到第一排藍燈閃爍後鬆手。重置會清除藥盒的網路設定、綁定和排期。請重新設定網路。</p>
+    <p>若清單中還留有舊裝置，開啟詳情，展開「已手動重置或無法連線？」，選擇「僅從本機移除」。關聯的用藥改為僅 App 提醒，用藥記錄和庫存保留。離線移除無法清除盒內原有排期，藥盒仍可能響鈴。</p></div>
+
+    <div class="card" id="t11"><h2>11. 常見問題</h2>
+    <h3>需要購買實體藥盒嗎？</h3>
+    <p>只用 iPhone 就能設定提醒、打卡和查紀錄。在用藥計畫裡選「僅 APP」，藥品可以繼續放在原包裝裡。</p>
+    <h3>一家人能共用一個藥箱嗎？</h3>
+    <p>最多 6 位家人可以共用一個家庭藥箱。每個人有自己的用藥計畫，新增藥品時可以依批次區分餘量和有效期。</p>
+    <h3>記不清早上有沒有吃藥，怎麼辦？</h3>
+    <p>打開「紀錄」，選今天的日期，查看打卡時間。沒有紀錄也可能是忘了打卡。先核對實際用藥情況，再決定下一步。</p>
+    <h3>剛才點錯了，能撤回嗎？</h3>
+    <p>僅用 App 時，查看紀錄裡是否有「撤回打卡」。搭配藥盒時，可以在「等待確認」期間撤回，確認後無法撤回。</p>
+    <h3>提醒響了，正在開會怎麼辦？</h3>
+    <p>選「稍後提醒」，手機會在 15 分鐘後再提醒一次。每次最多延後兩次。</p>
+    <h3>出門後，能看到爸媽的打卡嗎？</h3>
+    <p>用你的手機綁定藥盒，開啟遠端同步。手機和藥盒都連網時，爸媽按鍵確認後，你就能查看打卡紀錄。</p>
+    <h3>斷網了，藥盒還能提醒嗎？</h3>
+    <p>事先同步計畫，保持藥盒通電、時間準確。斷網時仍能依已儲存的計畫亮燈，確認紀錄會在恢復連線後同步。</p>
+    <h3>藥品都適合事先分裝嗎？</h3>
+    <p>先看藥品說明書。需保留原包裝或有特殊儲存要求的藥品，可以選擇「僅 APP」提醒。</p>
+    <h3>鎖定畫面能隱藏藥名嗎？</h3>
+    <p>可以。在「設定 → 提醒與角標」中隱藏藥名，鎖定畫面上仍會顯示用藥提醒。</p>
+    <h3>為什麼打卡後還在等待確認？</h3>
+    <p>搭配藥盒時，先在手機上打卡會保留時間。按藥盒確認鍵或在卡片上確認完成後，才會計入紀錄並扣減庫存。</p>
+    <h3>分好藥後，庫存為什麼沒有減少？</h3>
+    <p>藥格裡的藥也算在家庭庫存裡。分藥只記錄放在哪一格，實際用藥打卡完成後才扣減。</p>
+    <h3>換藥盒後，原來的計畫還在嗎？</h3>
+    <p>解除綁定後，相關提醒改為僅 App，歷史紀錄保留。綁定新藥盒後，重新分配藥格，核對藥品和時間再同步。</p>
+    <h3>手機沒收到提醒，先查哪裡？</h3>
+    <p>開啟「設定」→「提醒與標示」，檢查系統通知是否開啟，再核對計畫是否啟用、今天是否為用藥日。手機處於專注模式時，也請檢查允許通知的 App。</p>
+    <h3>家裡能連線，出門卻顯示離線？</h3>
+    <p>先確認藥盒通電、家中 Wi-Fi 能上網。再檢查手機的行動數據和藥盒的雲端連線。雲端暫時無法連線時，在家仍可透過區域網路操作。</p>
+    <h3>已確認，藥盒還在閃燈怎麼辦？</h3>
+    <p>核對正在閃燈的藥盒和編號，看看同一時間是否還有其他提醒。若記錄中已經有這次用藥，請勿重複打卡。讓手機和藥盒恢復連線，再查看同步結果。</p>
+    <h3>App 卡住或閃退，怎樣回報？</h3>
+    <p>重新開啟 App，進入「設定」→「資料安全」→「卡頓與閃退」，查找對應時間的記錄。提交前請檢查內容，並附上當時的操作步驟。</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== English ========== -->
+
+<div id="en" lang="en" hidden>
+    <p class="update-date">JianjiBox 0.6.10</p>
+    <div class="toc"><h2>Contents</h2>
+    <a href="#e1">1. Set up your first reminder</a>
+    <a href="#e2">2. Medications, batches and stock</a>
+    <a href="#e3">3. Edit a medication plan</a>
+    <a href="#e4">4. Connect a pill box</a>
+    <a href="#e5">5. Read the Today screen</a>
+    <a href="#e6">6. Log or confirm a dose</a>
+    <a href="#e7">7. Review and export records</a>
+    <a href="#e8">8. Display and notifications</a>
+    <a href="#e9">9. Add a family member</a>
+    <a href="#e10">10. Backups, new phones and resets</a>
+    <a href="#e11">11. Common questions</a>
+    </div>
+
+    <div class="card" id="e1"><h2>1. Set up your first reminder</h2>
+    <p>JianjiBox is free to download and use. Add the medication to the Family Medicine Box, then make a plan for the person taking it. Choose App Only for reminders on your phone.</p>
+    <h3>Example: a daily reminder at 8:00 AM</h3>
+    <ul>
+    <li>Open Medicine Box → Family Medicine Box and tap +. Enter the name, quantity and expiration date, then tap Save.</li>
+    <li>Open Medication Plan and tap +. Check the family member, name the plan and tap Create.</li>
+    <li>Open the plan and tap + → Choose from family medicine box. Select the batch, enter the amount per dose and set a daily reminder for 8:00 AM.</li>
+    <li>Save the reminder and open Today to see the card. Allow notifications when prompted if you want reminders on the Lock Screen.</li>
+    </ul>
+    <p>To see the walkthrough again, open Settings → Replay Feature Tour.</p>
+    <p>To return to this manual, tap Settings at the bottom of the screen, then tap User Manual.</p></div>
+
+    <div class="card" id="e2"><h2>2. Medications, batches and stock</h2>
+    <h3>Add a medication</h3>
+    <p>Take a photo of the package or type the details. Check the name, strength, quantity, unit and expiration date before saving. Use Custom Name for a brand or another label that helps you recognize the batch.</p>
+    <h3>Add a new supply</h3>
+    <p>Open the existing medication and tap Add batch. Enter the new quantity and expiration date. If you see “Name already in use” when adding a medication, check the name and strength on the package before adding a batch.</p>
+    <p>You can search by medication name or custom batch name. Batches without a name have numbers. Tap the names of the people taking a medication to see their schedules.</p>
+    <h3>Check the quantity</h3>
+    <p>To correct a count, edit the batch. Setting up a plan, assigning slots and pausing reminders leave the count unchanged. When a dose is recorded as taken, the app subtracts the amount used. If the selected batch has too little left, the app deducts only what remains. It skips expired stock.</p>
+    <div class="warn">If a card warns about stock or expiration, check the package. Open the medication in its plan to select another batch.</div>
+    <h3>Delete a batch</h3>
+    <p>You can delete a batch with stock left. Review the affected reminders before confirming. Deleting the last batch removes the medication and keeps the plan. The app keeps past logs unless you choose to delete them. Deleting logs does not add stock back.</p></div>
+
+    <div class="card" id="e3"><h2>3. Edit a medication plan</h2>
+    <p>Each plan belongs to one family member and can include several medications. A plan saved with just a name shows “No medications yet”. Open it and tap + to add a medication.</p>
+    <h3>Schedule several doses</h3>
+    <p>Set the time and amount for the first dose. Tap Add Time for each additional dose. Each time can have its own amount and instructions. For weekly schedules, select the days of the week.</p>
+    <p>You can set separate start and end dates for each medication. To pause just one, open that medication in the plan.</p>
+    <h3>When does a new time take effect?</h3>
+    <p>Tap the medication, change the time and save. If prompted, choose Starting today or Starting tomorrow. If all of today’s doses have been logged, the new times start on the next scheduled day.</p>
+    <p>The app automatically syncs the updated schedule to the pill box. Check the contents of the slots after changing medications or times.</p></div>
+
+    <div class="card" id="e4"><h2>4. Connect a pill box</h2>
+    <p>Open Medicine Box → Physical pill box and tap +. Power on the box, turn on Bluetooth and allow local network access.</p>
+    <h3>First connection</h3>
+    <ul>
+    <li>If the box is on the same Wi-Fi network, select it from the list. Check the last four characters of the device ID.</li>
+    <li>For a new or reset box, bring the phone close and tap Start scanning. Select the box and follow the prompts to join Wi-Fi.</li>
+    <li>While the screen says “Joining”, leave the box powered on. Check My pill box when setup finishes.</li>
+    </ul>
+    <h3>Assign a slot</h3>
+    <p>Open the medication in its plan. Choose Physical pill box, select the box and pick an available row. Columns represent days of the week. Rows correspond to dose times. For multiple daily doses, check each row assignment. If there is no space, you can use App Only.</p>
+    <h3>Find or maintain a box</h3>
+    <p>Tap its name to rename it. Tap the light bulb to make it flash. The app prefers the local network when both devices are on it. Away from home, check the cloud icon for remote connectivity.</p>
+    <p>In Settings → Notifications &amp; Badges, you can turn on confirmation alerts or an alert after 30 minutes offline. Both require remote sync. To turn remote sync back on, enable Bluetooth near the box.</p>
+    <p>Look for Firmware update in the device details. Keep the box powered on during an update. In Slot Management, use Mark LED fault for a broken light and Mark as working after repair. Reset slot applies to the selected slot.</p>
+    <h3>Clear a schedule</h3>
+    <p>Clear plan slots releases the slots and pauses all reminders in that plan, including phone-only reminders. Clear this box's schedule affects all plans linked to the box. Both actions free the slots without changing the total stock. Remove the medication from the box yourself.</p></div>
+
+    <div class="card" id="e5"><h2>5. Read the Today screen</h2>
+    <p>Cards are grouped by time. Each shows the medication, amount and instructions. If you use a pill box, the code beside its name identifies the slot to open.</p>
+    <h3>What the flashing dot means</h3>
+    <ul>
+    <li>Green: the reminder is due.</li>
+    <li>Orange: you logged the dose and it is waiting for confirmation.</li>
+    <li>Red: the dose is overdue.</li>
+    </ul>
+    <p>These are the default colors. The dot follows the box’s color settings. Only the dot flashes. The button stays solid.</p>
+    <h3>Remind me later</h3>
+    <p>You’ll get another reminder in 15 minutes. You can do this twice per dose. If you tap Remind me later at 8:00 and return through the Dynamic Island at 8:10, the default is a green Later button with a blinking green dot. Once the time limit passes, the card shows Overdue.</p></div>
+
+    <div class="card" id="e6"><h2>6. Log or confirm a dose</h2>
+    <h3>Phone reminders</h3>
+    <p>Tap the card and choose Log. The dose appears in Records. If you made a mistake and Undo check-in is available, undoing restores the amount deducted from stock.</p>
+    <h3>Pill box reminders</h3>
+    <p>After you log a dose on the phone, the card shows Waiting for confirmation. Press the confirmation button on the box, or tap the status on the card and choose Confirm as taken. Before confirming, you can choose Undo check-in (restore previous state).</p>
+    <div class="warn">Confirmation is final. While the dose is waiting, stock stays unchanged and the dose does not appear in your log.</div>
+    <h3>Handle several doses</h3>
+    <p>Check the medications, times and amounts first. Log All logs eligible doses. Confirm All completes those awaiting confirmation. Use individual cards if you’ve only taken some of them.</p>
+    <h3>If you did not take a dose</h3>
+    <p>Choose Skip for a dose you decided to skip. If the time limit passed and you forgot the dose, choose Missed. Neither action deducts stock.</p></div>
+
+    <div class="card" id="e7"><h2>7. Review and export records</h2>
+    <p>Open Records → Logs and select a date. Tap an entry to compare the scheduled time, log time and confirmation method. If you took a dose but forgot to log it, use Add record where available.</p>
+    <h3>On time, early or late</h3>
+    <p>A dose logged within 30 minutes of its scheduled time counts as on time. A larger difference counts as early or late. Open Stats to review a period.</p>
+    <h3>Create a PDF</h3>
+    <p>Open Export. Choose one family member, a date range of up to one year and the sections to include. Tap Generate &amp; Export PDF. Review personal details before sharing.</p></div>
+
+    <div class="card" id="e8"><h2>8. Display and notifications</h2>
+    <p>Open Settings → Appearance &amp; Display. Use Large text mode to enlarge cards and buttons, or Text Size to adjust the font.</p>
+    <p>Open Background Theme to preview Morning Dew, Sunrise, Sakura, Yellowstone, Aurora, Starry Sky, Forest or Midnight. Display Mode lets you choose a light or dark appearance or follow the system.</p>
+    <h3>Notifications &amp; Badges</h3>
+    <p>Under Settings → Notifications &amp; Badges, you can hide medication names on the Lock Screen, change the badge and enable Low Stock Alert. Random Reminder moves alerts within the selected range. Turn it off for alerts at the scheduled time.</p></div>
+
+    <div class="card" id="e9"><h2>9. Add a family member</h2>
+    <p>Open Medicine Box and tap the family icon at the top left. In Family &amp; Plans, tap + and enter a distinct nickname. A family can have up to six members.</p>
+    <p>Family members share the medication inventory. Check the person and batch when creating a plan. Before changing the settings on a shared box, check who else uses it.</p></div>
+
+    <div class="card" id="e10"><h2>10. Backups, new phones and resets</h2>
+    <h3>Back up and restore</h3>
+    <p>The family administrator can export a backup under Settings → Data Security. Set up backups under iCloud or export a file through Local Data Backup. Keep the password for an encrypted backup.</p>
+    <div class="warn">Importing replaces the current phone’s data. Make a backup first and check the date and contents of the file. After restoring, compare your plans with the box’s schedule.</div>
+    <h3>Move to a new phone</h3>
+    <p>A box pairs with one phone at a time. Back up the old phone’s data. Open the box details and choose Reset and unpair. Restore your backup on the new phone, add the box again and assign slots to the medications that need them.</p>
+    <h3>If you cannot use the old phone</h3>
+    <p>On boxes that support a long-press reset, wait until the box is idle. Hold the confirmation button for about 20 seconds. Release it when the first row flashes blue. This clears Wi-Fi settings, pairing and schedules. Connect the box to Wi-Fi again.</p>
+    <p>If the old entry remains, expand “Already reset or unable to connect?” in the device details and choose Remove from this phone only. The affected reminders switch to the phone. Logs and stock are preserved. An offline box may still sound reminders from its old schedule.</p></div>
+
+    <div class="card" id="e11"><h2>11. Common questions</h2>
+    <h3>Do I need a pill box?</h3>
+    <p>An iPhone is enough for reminders, logging and history. Choose App only and keep your medication in its packaging.</p>
+    <h3>Can my family share one cabinet?</h3>
+    <p>Up to six people can share a cabinet, each with their own plan. Track the remaining quantity and expiry date of each batch separately.</p>
+    <h3>Did I take my morning dose?</h3>
+    <p>Open Log and select today. A missing entry may mean you forgot to log it. Check what you actually took before deciding what to do next.</p>
+    <h3>Can I undo a mistaken entry?</h3>
+    <p>For app-only doses, check the entry for Undo. With the box, you can undo while confirmation is pending. Confirmation is final.</p>
+    <h3>What if I’m in a meeting?</h3>
+    <p>Choose Remind me later for another alert in 15 minutes. You can snooze twice per dose.</p>
+    <h3>Can I see my parents’ entries away from home?</h3>
+    <p>Pair the box with your phone and enable remote sync. When both are online, your parents’ button confirmations can sync to your log.</p>
+    <h3>Can the box still remind me offline?</h3>
+    <p>Sync in advance. With power and the correct time, the box lights up on schedule and syncs confirmations after reconnecting.</p>
+    <h3>Can I sort every medication in advance?</h3>
+    <p>Check the storage instructions first. Choose App only for medication that needs its original packaging or special storage.</p>
+    <h3>Can I hide medication names on the lock screen?</h3>
+    <p>Yes. Hide medication names under Settings → Reminders &amp; Badges. Reminders still appear on the lock screen.</p>
+    <h3>Why is my entry awaiting confirmation?</h3>
+    <p>The app saves the time of your tap. Press the box button or confirm on the card to finish the entry and update stock.</p>
+    <h3>Why is stock unchanged after filling the box?</h3>
+    <p>Household stock includes the pills in the box. Filling it records their location. Stock decreases when you finish logging a dose.</p>
+    <h3>What happens to my plan when I replace the box?</h3>
+    <p>Unpairing keeps your history and switches reminders to App only. Pair the new box, assign compartments again and check medicines and times before syncing.</p>
+    <h3>Why didn’t my phone alert me?</h3>
+    <p>Check system notifications under Settings → Notifications &amp; Badges. Check that the plan is enabled and a dose is scheduled for today. If Focus is on, review the allowed apps.</p>
+    <h3>Why is my box offline when I leave home?</h3>
+    <p>Check power and internet access on the home Wi-Fi network. Check cellular data on the phone and the cloud connection on the box. Local control can work even when the cloud is unavailable.</p>
+    <h3>Why is a light still flashing after confirmation?</h3>
+    <p>Check the box name and slot number for any other reminders. If the dose already appears in Records, avoid logging it twice. Reconnect the phone and box and check the sync result.</p>
+    <h3>How do I report a freeze or crash?</h3>
+    <p>Reopen the app. Go to Settings → Data Security → Hangs and crashes. Find the entry for that time, review its contents and include the steps that led to the problem when you send feedback.</p></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ========== 日本語 ========== -->
+
+<div id="ja" lang="ja">
+    <p class="update-date">JianjiBox 0.6.10</p>
+    <div class="toc"><h2>目次</h2>
+    <a href="#j1">1. 最初の通知を設定する</a>
+    <a href="#j2">2. 薬とロットの管理</a>
+    <a href="#j3">3. お薬プランを編集する</a>
+    <a href="#j4">4. ピルボックスを接続する</a>
+    <a href="#j5">5. 「今日」のカードの見方</a>
+    <a href="#j6">6. お薬を飲んだら</a>
+    <a href="#j7">7. 記録を見る・書き出す</a>
+    <a href="#j8">8. 表示と通知を調整する</a>
+    <a href="#j9">9. 家族を追加する</a>
+    <a href="#j10">10. バックアップと機種変更</a>
+    <a href="#j11">11. よくある質問</a>
+    </div>
+
+    <div class="card" id="j1"><h2>1. 最初の通知を設定する</h2>
+    <p>アプリは無料でダウンロードでき、すべての機能を使えます。まず「ファミリー薬箱」に薬を登録し、薬を使う人のお薬プランを作ります。スマートフォンで通知を受け取るだけなら「アプリのみ」を選びます。</p>
+    <h3>毎朝8時に通知する例</h3>
+    <ul>
+    <li>「薬箱」→「ファミリー薬箱」を開き、右上の「＋」をタップします。薬の名前、数量、使用期限を入力して保存します。</li>
+    <li>「お薬プラン」に切り替えて「＋」をタップします。薬を使う人を確認し、プラン名を入力して作成します。</li>
+    <li>プランを開き、「＋」→「ファミリー薬箱から選択」でロットを選びます。1回分の量を入力し、毎日8:00に設定します。</li>
+    <li>保存したら「今日」でカードを確認します。ロック画面でも通知を受け取るには、通知の許可を求められたときに許可してください。</li>
+    </ul>
+    <p>操作を見直すには「設定」→「機能ガイドをもう一度見る」を開きます。</p>
+    <p>画面下の「設定」→「ユーザーマニュアル」から、いつでもこのマニュアルを開けます。</p></div>
+
+    <div class="card" id="j2"><h2>2. 薬とロットの管理</h2>
+    <h3>薬を登録する</h3>
+    <p>パッケージを撮影するか、手入力します。保存前に薬の名前、規格、数量、単位、使用期限を確認してください。「カスタム名称」に商品名を入れると、ロットを見分けやすくなります。</p>
+    <h3>同じ薬を買い足したとき</h3>
+    <p>登録済みの薬を開き、「ロットを追加」で今回の数量と使用期限を入力します。「＋」から登録して「同名の薬があります」と表示されたら、パッケージの薬名と規格を確認してからロットを追加します。</p>
+    <p>薬の名前やロットのカスタム名称で検索できます。名称のないロットには番号が付きます。使用中の人の名前をタップすると、その人の予定を確認できます。</p>
+    <h3>残量を確認する</h3>
+    <p>実際の残量と違う場合は該当するロットを編集します。プランの作成、区画の割り当て、通知の一時停止では在庫は変わりません。使った分を記録すると、その分だけ在庫が減ります。指定したロットの残量が少ないときは残っている分だけを引きます。期限切れの分は引きません。</p>
+    <div class="warn">期限切れや在庫不足が表示されたら、手元の薬を確認してください。プランから薬を開くと、別のロットを選べます。</div>
+    <h3>ロットを削除する</h3>
+    <p>残量があっても削除できます。削除前に対象の通知を確認してください。最後のロットを削除すると薬は薬箱から消えますが、プランは残ります。過去のお薬の記録も一緒に削除するかどうかを選べます。記録を削除しても在庫は戻りません。</p></div>
+
+    <div class="card" id="j3"><h2>3. お薬プランを編集する</h2>
+    <p>一人のプランに複数の薬を登録できます。名前だけで保存したプランには「薬は未登録です」と表示されます。プランを開き、「＋」から薬を追加します。</p>
+    <h3>1日に何回か使用する場合</h3>
+    <p>最初の時刻と1回分の量を入力します。「お薬の時間を追加」をタップすると、時刻ごとに量や食前・食後などの条件を設定できます。毎週の予定では曜日を選びます。</p>
+    <p>開始日と終了日は薬ごとに設定できます。一つの薬だけ通知を休む場合は、その薬を開いて一時停止します。</p>
+    <h3>変更した時刻はいつから適用されますか？</h3>
+    <p>プランで薬を選び、時刻を変更して保存します。開始日を選ぶ画面が表示されたら、「今日から」または「明日から」を選びます。今日の分をすべて記録済みの場合は、次のお薬の日から新しい時刻になります。</p>
+    <p>保存すると、アプリが最新の予定をピルボックスに自動で同期します。薬や時刻を変更したら、各区画の中身を確認してください。</p></div>
+
+    <div class="card" id="j4"><h2>4. ピルボックスを接続する</h2>
+    <p>「薬箱」→「実機のピルボックス」で右上の「＋」をタップします。ピルボックスの電源を入れ、スマートフォンのBluetoothをオンにし、アプリのローカルネットワークへのアクセスを許可します。</p>
+    <h3>初めての接続</h3>
+    <ul>
+    <li>同じWi-Fiに接続済みの機器は一覧から選べます。機器IDの末尾4文字を確認します。</li>
+    <li>新品または初期化済みの場合は、スマートフォンを近づけて「スキャン開始」をタップします。機器を選び、案内に従ってWi-Fiに接続します。</li>
+    <li>「接続しています」と表示されている間は電源を切らずに待ちます。完了後、「マイピルボックス」で確認します。</li>
+    </ul>
+    <h3>薬を入れる場所を決める</h3>
+    <p>プランで薬を開き、「実機のピルボックス」を選びます。機器と使用できる行を選んでください。列は曜日、行は通知時刻に対応します。1日に複数の予定がある場合は、各時刻の行を確認します。空きがなければ「アプリのみ」も選べます。</p>
+    <h3>機器を探す・点検する</h3>
+    <p>名前をタップすると変更できます。電球をタップすると機器のランプが点滅します。自宅ではローカルネットワークを優先して同期します。外出先では雲のアイコンで接続状態を確認できます。</p>
+    <p>「設定 → 通知とバッジ」で、お薬の確認と、オフラインが30分続いたときの通知を個別に設定できます。どちらもリモート同期が必要です。同期を再開するときは機器の近くでBluetoothをオンにしてください。</p>
+    <p>機器の詳細で「ファームウェア更新」を確認できます。更新中は電源を切らないでください。「薬格管理」では、ランプが故障したら「ランプ不具合を記録」、修理後は「使用可能に戻す」を選びます。「薬格をリセット」は選択した区画だけに適用されます。</p>
+    <h3>予定を消去する</h3>
+    <p>「この計画の薬を取り出す」を選ぶと、区画の割り当てが解除され、アプリのみの通知も含めてプラン内の通知が一時停止します。「このピルボックスのスケジュールを消去」は、その機器に紐づくすべてのプランに適用されます。在庫数は変わりません。中の薬はご自身で取り出してください。</p></div>
+
+    <div class="card" id="j5"><h2>5. 「今日」のカードの見方</h2>
+    <p>カードは時刻順に並び、薬の名前、量、食前・食後などの条件が表示されます。ピルボックスを使う場合は、機器名の横の番号で開ける区画を確認できます。</p>
+    <h3>点滅する丸印の意味</h3>
+    <ul>
+    <li>緑は通知時刻のお知らせです。</li>
+    <li>オレンジは記録後の確認待ちです。</li>
+    <li>赤は時間超過です。</li>
+    </ul>
+    <p>ランプの色を変更すると、丸印にも反映されます。丸印だけが点滅し、ボタンの色は一定です。</p>
+    <h3>「後で通知」を選んだ場合</h3>
+    <p>15分後に再度通知します。一つの予定につき2回まで使えます。たとえば8時に「後で通知」を選び、8時10分にDynamic Islandから戻ると、初期設定では緑の「後で」ボタンと点滅する緑の丸印が表示されます。設定した時間を過ぎると「時間超過」に変わります。</p></div>
+
+    <div class="card" id="j6"><h2>6. お薬を飲んだら</h2>
+    <h3>スマートフォンだけで通知を受ける場合</h3>
+    <p>カードをタップして「記録」を選びます。操作を誤った場合は「お薬の記録を取り消す」が表示されていれば取り消せます。在庫も差し引いた分だけ戻ります。</p>
+    <h3>ピルボックスを使う場合</h3>
+    <p>スマートフォンで記録すると「確認待ち」になります。機器の確認ボタンを押すか、カードの「確認待ち」→「完了を確定する」をタップしてください。確定前は「お薬の記録を取り消す(元の状態に戻す)」を選べます。</p>
+    <div class="warn">確定後は取り消せません。確認待ちの間は在庫は減らず、お薬の記録にも表示されません。</div>
+    <h3>複数の薬をまとめて記録する</h3>
+    <p>薬の名前、時刻、量を確認します。「一括記録」で対象の薬をまとめて記録し、「一括確認」で確認待ちの分を確定できます。一部だけ飲んだ場合は個別に記録してください。</p>
+    <h3>飲まなかった場合</h3>
+    <p>意図的に見送ったときは「スキップ」、時間を過ぎて飲み忘れに気づいたときは「飲み忘れ」を選びます。在庫は減りません。</p></div>
+
+    <div class="card" id="j7"><h2>7. 記録を見る・書き出す</h2>
+    <p>「記録」で日付を選びます。各記録を開くと予定時刻、記録時刻、確認方法が分かります。薬を飲んだのに記録を忘れた場合は、「後から記録」が表示される項目で入力できます。</p>
+    <h3>予定時刻とのずれ</h3>
+    <p>予定時刻の前後30分以内は時間どおり、それを超えると早めまたは遅めの記録になります。「記録統計」では期間を指定してお薬の記録を確認できます。</p>
+    <h3>PDFを作る</h3>
+    <p>「書き出し」で家族一人、最長1年の期間、含める項目を選び、「PDFレポートを生成・エクスポート」をタップします。共有前に個人情報を確認してください。</p></div>
+
+    <div class="card" id="j8"><h2>8. 表示と通知を調整する</h2>
+    <p>「設定」→「外観と表示」を開きます。カードやボタンも大きくするには「大きな文字モード」をオンにします。文字だけを変えるには「文字サイズ」を選びます。</p>
+    <p>「背景テーマ」では朝露、日の出、桜、イエローストーン、オーロラ、星空、森、真夜中をプレビューできます。「表示モード」でライト、ダーク、システムに合わせる設定を選べます。</p>
+    <h3>通知とバッジ</h3>
+    <p>「設定」→「通知とバッジ」で、ロック画面の薬品名を隠す設定、バッジ、在庫不足アラートを変更できます。「通知をずらす」をオンにすると、指定した範囲で通知時刻が前後します。設定した時刻に通知を受けたい場合はオフにしてください。</p></div>
+
+    <div class="card" id="j9"><h2>9. 家族を追加する</h2>
+    <p>「薬箱」の左上にある家族のアイコンから「家族とプラン」を開きます。「＋」をタップし、見分けやすいニックネームを入力します。家族は6人まで登録できます。</p>
+    <p>薬の在庫は家族で共有します。プランを作るときは対象の人とロットを確認し、共有のピルボックスの設定を変える前に、ほかの利用者の予定も確認してください。</p></div>
+
+    <div class="card" id="j10"><h2>10. バックアップと機種変更</h2>
+    <h3>バックアップと復元</h3>
+    <p>家族の管理者が「設定」→「データセキュリティ」からバックアップを書き出せます。「iCloud」でバックアップを設定するか、「ローカルバックアップ」でファイルを書き出します。暗号化した場合はパスワードを保管してください。</p>
+    <div class="warn">読み込むとスマートフォンのデータが置き換わります。先にバックアップを取り、ファイルの日付と内容を確認してください。復元後はプランと機器の予定を照合してください。</div>
+    <h3>新しいスマートフォンで使う</h3>
+    <p>ピルボックス1台に登録できるスマートフォンは1台です。元の端末でバックアップを取り、機器の詳細で「初期化して登録を解除」を選びます。新しい端末で復元し、機器を追加して、通知が必要な薬に区画を割り当てます。</p>
+    <h3>元の端末が使えないとき</h3>
+    <p>長押しでの初期化に対応している場合は、機器が待機中に確認ボタンを約20秒押し続けます。最初の行のランプが青く点滅したら離します。Wi-Fi設定、登録情報、予定が消えるので、Wi-Fiに接続し直してください。</p>
+    <p>以前の機器が一覧に残る場合は、詳細の「初期化済み、または接続できない場合」を開き、「この端末からのみ削除」を選びます。通知はアプリのみに切り替わり、お薬の記録と在庫は残ります。機器がオフラインの場合、以前の予定で鳴ることがあります。</p></div>
+
+    <div class="card" id="j11"><h2>11. よくある質問</h2>
+    <h3>ピルボックスは必要ですか？</h3>
+    <p>iPhoneだけで通知、記録、確認ができます。計画で「アプリのみ」を選び、薬は元の包装で保管できます。</p>
+    <h3>家族で薬箱を共有できますか？</h3>
+    <p>最大6人で薬箱を共有し、一人ずつ服薬計画を設定できます。残量と使用期限はロットごとに管理できます。</p>
+    <h3>朝の薬を飲んだか思い出せないときは？</h3>
+    <p>「記録」で今日の日付を選び、時刻を確認します。記録を忘れた可能性もあるので、まず実際に飲んだか確認しましょう。</p>
+    <h3>間違えて記録したら取り消せますか？</h3>
+    <p>アプリのみの場合は記録に取り消しがあるか確認します。薬箱と併用する場合は確認待ちの間だけ取り消せます。</p>
+    <h3>会議中に通知が来たら？</h3>
+    <p>「あとで通知」を選ぶと15分後に再通知します。1回の服薬につき2回までです。</p>
+    <h3>外出先でも両親の記録を見られますか？</h3>
+    <p>スマホと薬箱をペアリングして遠隔同期をオンにします。両方がオンラインなら、両親が確認ボタンを押した記録を見られます。</p>
+    <h3>ネットが切れても薬箱は光りますか？</h3>
+    <p>事前に計画を同期し、電源と時刻を確認してください。オフラインでも予定どおり光り、再接続後に記録が同期されます。</p>
+    <h3>どの薬も事前に仕分けできますか？</h3>
+    <p>まず保管方法を確認してください。元の包装や特別な保管が必要な薬には「アプリのみ」を選べます。</p>
+    <h3>ロック画面で薬名を隠せますか？</h3>
+    <p>「設定 → 通知とバッジ」で薬名を非表示にしても、ロック画面に服薬通知は表示されます。</p>
+    <h3>記録したのに確認待ちなのはなぜですか？</h3>
+    <p>スマホで記録した時刻は保存されます。薬箱の確認ボタンを押すか、カードで完了を確認すると、履歴に追加され在庫が減ります。</p>
+    <h3>薬を仕分けても在庫が減らないのはなぜですか？</h3>
+    <p>薬箱の中の薬も家庭の在庫に含まれます。仕分けでは置き場所を記録し、服薬記録が完了すると在庫が減ります。</p>
+    <h3>薬箱を交換しても計画は残りますか？</h3>
+    <p>ペアリングを解除すると、履歴は残り、通知はアプリのみになります。新しい薬箱を登録し、区画を割り当て直して薬と時刻を確認してから同期します。</p>
+    <h3>スマートフォンに通知が届きません</h3>
+    <p>「設定」→「通知とバッジ」でシステム通知を確認します。プランが有効で、今日がお薬の日かどうかを確認してください。集中モードを使っている場合は通知を許可したアプリも確認します。</p>
+    <h3>外出するとオフラインになります</h3>
+    <p>機器の電源と自宅のWi-Fiがインターネットにつながっているかを確認します。スマートフォンのモバイル通信と機器のクラウド接続も確認します。自宅のネットワーク内ではクラウドに接続できなくても操作できます。</p>
+    <h3>確定後もランプが点滅しています</h3>
+    <p>機器名と区画の番号を確かめ、ほかの通知が残っていないか確認します。すでに記録があれば、もう一度記録せず、機器とスマートフォンが再接続した後で同期結果を確認してください。</p>
+    <h3>アプリが固まったり終了したりしたら？</h3>
+    <p>アプリを再度開き、「設定」→「データセキュリティ」→「フリーズとクラッシュ」で該当する時刻の記録を探します。送信前に内容を確認し、問題が起きたときの操作を添えてください。</p></div>
+</div>
+
+<!-- END GENERATED SECTIONS -->
+</div></div>
+<section id="download" class="wrap download"><div><h2>JianjiBoxをダウンロード</h2><p>App Storeでの配信はまだ始まっていません。サンプルデータで操作を試せます。</p></div>
+<div><a class="solid" href="features.html#try">デモを試す →</a><a class="link" href="help.html">使い方</a></div></section>
+</main>
+<footer><div class="wrap"><div class="footrow"><a href="./" class="brand"><img src="/site/mark.png" width="42" height="42" alt="">JianjiBox</a><div><a href="features.html">機能</a><a href="box.html">ピルボックス</a><a href="story.html">開発のきっかけ</a><a href="help.html">使い方</a><a href="privacy.html">プライバシーポリシー</a></div></div>
+<div class="footrow legal"><span>© 2026 JianjiBox</span><a href="mailto:jianjibox@outlook.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>jianjibox@outlook.com</a></div></div></footer>
+</body></html>

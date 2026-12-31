@@ -26,11 +26,12 @@ window.addEventListener('afterprint', () => {
     delete entry.dataset.printOpen;
   }
 });
-sections.forEach((section, i) => {
+// Older cached policy pages did not have permanent chapter anchors.
+for (const section of sections) {
   cards(section).forEach((card, n) => {
-    if (!card.id) card.id = 'policy-' + locales[i] + '-' + n;
+    if (!card.id) card.id = 'policy-' + section.lang + '-' + n;
   });
-});
+}
 function targetSection() {
   return document.getElementById(location.hash.slice(1))?.closest('.doc-copy > [lang]');
 }
@@ -81,7 +82,6 @@ function displayDocument() {
   for (const link of all('.privacy-cover [data-policy]')) {
     link.href = '#' + activeCards[Number(link.dataset.policy)].id;
   }
-  document.title = (one('.privacy-cover') ? t('隐私政策') : one('.doc-title h1').textContent)+' · JianjiBox';
   if (n >= 0) activeCards[n]?.scrollIntoView({behavior:'instant'});
   trackSection();
 }
