@@ -20,7 +20,7 @@ if (CSS.supports('background-image', 'image-set(url(x) type("image/webp"))')) {
   document.head.append(preload);
 }
 </script>
-<link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=20"><script src="site/language.js?v=20" defer></script><script src="site/app.js?v=20" defer></script>
+<link rel="icon" href="site/mark.png"><link rel="stylesheet" href="site/style.css?v=21"><script src="site/language.js?v=21" defer></script><script src="site/app.js?v=20" defer></script>
 </head>
 <body class="index" data-scene="forest"><script>document.body.dataset.scene = initialScene;</script><a class="skip" href="#main">跳至正文</a>
 <header><div class="wrap top"><a href="index.html" class="brand"><img src="site/mark.png" width="42" height="42" alt="">简记药箱</a><nav id="nav" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="features.html">功能介绍</a><a href="box.html">实体药盒</a><a href="story.html">设计初衷</a><a href="help.html">用户手册</a></nav><label class="theme-control">
@@ -29,13 +29,13 @@ if (CSS.supports('background-image', 'image-set(url(x) type("image/webp"))')) {
 <option value="auto">自动</option><option value="forest">森林</option><option value="night">星空</option>
 </select></label><label class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg><span aria-hidden="true"></span><select id="language" aria-label="选择语言"><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option></select></label><a class="get-app" href="#download"><strong>试用简记药箱</strong></a><button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
 <main id="main">
-<section class="hero"><div class="wrap stage">
-<div class="intro"><h1>用药有提醒，<br>打卡有记录<span>。</span></h1>
+<section class="cover phone-cover"><div class="wrap cover-inner stage">
+<div class="cover-copy intro"><h1>用药有提醒，<br>打卡有记录<span>。</span></h1>
 <p class="lead">为自己和家人设置提醒。打开「今日」看用药安排，打卡后可查时间和余量。</p>
 <div class="actions"><button class="solid" id="try"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>体验打卡</button><a href="#download" class="soft">如何安装 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 <p class="demo-caption">网页演示使用示例数据，无需填写个人信息。</p>
 </div>
-<div class="show"><div class="device" id="demo" aria-label="简记药箱交互演示">
+<div class="show phone-stage"><div class="device" id="demo" aria-label="简记药箱交互演示">
  <div class="screen"><div class="status">8:00<span class="island"></span><span class="signal"><i></i><i></i><i></i><i></i></span><svg width="16" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4q8-6 16 0M4 7.5q5-4 10 0M7 11q2-2 4 0"/></svg><i class="battery"></i></div>
  <div class="phone-content"></div>
  <div class="dock"><button data-panel="0"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(40 12 12)"><rect x="6.8" y="1" width="10.4" height="22" rx="5.2"/><path d="M7 12h10"/></g></svg>今日</button><button data-panel="1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="4"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2m-7 7h6m-3-3v6"/></svg>药箱</button><button data-panel="2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5 5-5"/></svg>记录</button><button data-panel="3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 4 0 1 2.6 2 1 2.5-.7 1.8 3.4-1.8 2v3.4l1.8 2-1.8 3.4-2.5-.7-2 1-1 2.6h-4l-1-2.6-2-1-2.5.7-1.8-3.4 1.8-2v-3.4l-1.8-2 1.8-3.4 2.5.7 2-1z"/><circle cx="12" cy="12" r="3.4"/></svg>设置</button></div>
