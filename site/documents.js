@@ -103,17 +103,15 @@ window.addEventListener('load', () => {
 });
 // Search the active language only. Keep queries on the device.
 function setupGuideSearch() {
-  const host = one('.help .doc-title');
+  const host = one('.help .guide-copy');
   if (!host) return;
   const input = document.createElement('input');
   input.type = 'search';
   input.autocomplete = 'off';
-  const results = document.createElement('div');
-  results.className = 'guide-results';
-  results.setAttribute('aria-live','polite');
+  const results = one('.guide-results');
   const shortcuts = document.createElement('div');
   shortcuts.className = 'guide-shortcuts';
-  host.append(input, shortcuts, results);
+  host.append(input, shortcuts);
   function search() {
     results.replaceChildren();
     const key = input.value.trim().toLocaleLowerCase();
