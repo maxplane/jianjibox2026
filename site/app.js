@@ -12,7 +12,6 @@ function showBeta() {
   const email = 'jianjibox@outlook.com';
   const message = t('我想参加简记药箱的 TestFlight 测试。');
   one('.get-app strong').textContent = t(open ? '加入测试' : '申请测试');
-  one('.get-app span').textContent = 'TestFlight';
   one('.get-app').href = open ? testFlightInvite : '#download';
   heading.textContent = t('试用简记药箱');
   heading.nextElementSibling.textContent = t(open
@@ -35,7 +34,7 @@ function updateDownload() {
   if (!appStore.available) return showBeta();
   const download = one('.get-app');
   download.href = appStore.url;
-  download.querySelector('span').textContent = 'App Store ↗';
+  download.querySelector('strong').textContent = t('前往 App Store ↗');
   one('#download h2 + p').textContent = t('在 iPhone 上打开 App Store，下载简记药箱。');
   const link = one('#download .solid');
   link.href = appStore.url;
@@ -138,7 +137,7 @@ if (one('.device')) {
     start.nodeValue = t(finished() ? '重新体验' : state.some(Boolean) ? '继续体验' : initialLabel);
     tabs.forEach((el,i) => el.setAttribute('aria-pressed', String(i===panel)));
     const title = ['早上好！','家庭药箱','打卡记录','设置'][panel];
-    const subtitle = ['今天的用药安排','今日余量 · 示例批次','今天 · 演示记录','仅调整网页预览'][panel];
+    const subtitle = ['今天的用药安排','示例批次余量','今天的演示记录','仅调整网页预览'][panel];
     let html = '<div class="hello">'+t(title)+'</div><p class="quote">'+t(subtitle)+'</p>';
 
     if (panel===0 || panel===2) {
@@ -177,7 +176,7 @@ if (one('.device')) {
       ? '<button data-action="已打卡">'+t('确认已完成')+'</button><button data-action="">'+t('撤回打卡')+'</button>'
       : '<button data-action="'+(useBox?'等待确认':'已打卡')+'">'+t('打卡')+'</button><button data-action="稍后">'+t('稍后提醒')+'</button><button data-action="已跳过">'+t('跳过')+'</button>';
     one('.sheet').innerHTML = '<b>'+t(pending?'等待确认':'确认打卡')+'</b>'+t(items[index][1])+' · '+t(items[index][2])+
-      actions+'<button data-close>'+t('取消')+'</button><small>'+t(pending?'确认前不扣库存，也不写入记录。':'网页演示 · 不会发送真实提醒')+'</small>';
+      actions+'<button data-close>'+t('取消')+'</button><small>'+t(pending?'确认前不扣库存，也不写入记录。':'网页演示不会发送真实提醒。')+'</small>';
     one('.device').scrollIntoView({block:'nearest'});
     one('[data-action]').focus({preventScroll:true});
   }
