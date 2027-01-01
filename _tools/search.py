@@ -106,7 +106,7 @@ def localize(doc, lang):
     doc = doc.replace(f'<option lang="{lang}"',f'<option selected lang="{lang}"')
     doc = doc.replace('href="help.html#s','href="help.html#'+'stej'[i])
     doc = doc.replace('href="#policy-zh-Hans-',f'href="#policy-{lang}-')
-    return doc.replace('<script src="/site/language.js', '<script src="/site/strings.js?v=22" defer></script><script src="/site/language.js')
+    return doc.replace('<script src="/site/language.js', '<script src="/site/strings.js?v=23" defer></script><script src="/site/language.js')
 
 urls = []
 for page in IMAGES:

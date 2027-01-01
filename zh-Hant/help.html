@@ -21,7 +21,7 @@
 <meta name="robots" content="max-image-preview:large">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "url": "https://jianjibox.com/zh-Hant/help.html", "name": "如何設定吃藥提醒、撤回打卡和查看紀錄｜簡記藥箱使用手冊", "description": "從第一次新增藥品、設定用藥提醒到查看打卡紀錄，依步驟學習如何管理家庭藥箱、修改提醒時間、匯出報告、備份和更換手機。", "inLanguage": "zh-Hant", "image": "https://jianjibox.com/site/guide-family.webp", "isPartOf": {"@id": "https://jianjibox.com/#website"}}]}</script>
 <!-- /search -->
-<link rel="icon" href="/site/mark.png"><link rel="stylesheet" href="/site/style.css?v=23"><script src="/site/strings.js?v=22" defer></script><script src="/site/language.js?v=22" defer></script><script src="/site/app.js?v=21" defer></script>
+<link rel="icon" href="/site/mark.png"><link rel="stylesheet" href="/site/style.css?v=25"><script src="/site/strings.js?v=23" defer></script><script src="/site/language.js?v=23" defer></script><script src="/site/app.js?v=21" defer></script>
 <script src="/site/documents.js?v=16" defer></script>
 <style>
 .table-wrap { overflow-x: auto; }
@@ -54,7 +54,7 @@
 <!-- ========== 简体中文 ========== -->
 
 <div id="zh" lang="zh-Hans" hidden>
-    <p class="update-date">JianjiBox 0.6.10</p>
+    <p class="update-date">JianjiBox 0.6.21</p>
     <div class="toc"><h2>目录</h2>
     <a href="#s1">1. 第一次设置提醒</a>
     <a href="#s2">2. 药品、批次和库存</a>
@@ -161,7 +161,7 @@
 
     <div class="card" id="s10"><h2>10. 备份、换手机和重置</h2>
     <h3>备份和恢复</h3>
-    <p>由家庭管理员在「设置」→「数据安全」中导出备份。可以在「iCloud」中设置备份，或在「本地数据备份」中导出文件。使用加密备份时请保管好密码。</p>
+    <p>家庭管理员可在「设置」→「数据安全」→「本地数据备份」导出加密文件。恢复需要相同的钥匙串密钥，换机前请在新手机验证。通过「旧版 iCloud 备份」可取回或删除旧文件。新版本不再自动备份，请定期手动导出。</p>
     <div class="warn">导入备份会替换当前手机上的数据。导入前先备份，核对备份日期和内容。恢复后，请检查手机上的计划和实体药盒的安排是否一致。</div>
     <h3>换手机使用药盒</h3>
     <p>同一台药盒一次只能绑定一部手机。在原手机备份数据，打开药盒详情，选择「重置并解绑」。在新手机恢复备份后，重新添加药盒，并为需要药盒提醒的用药选择位置。</p>
@@ -170,10 +170,10 @@
     <p>若列表中还留有旧设备，打开详情，展开「已手动重置或无法连接？」，选择「仅从本机移除」。关联的用药改为仅 App 提醒，打卡记录和库存保留。离线移除无法清除盒内原有排期，药盒仍可能响铃。</p></div>
 
     <div class="card" id="s11"><h2>11. 常见问题</h2>
-    <h3>需要购买实体药盒吗？</h3>
+    <h3>没有实体药盒，也能用吗？</h3>
     <p>只用 iPhone 就可以设置提醒、打卡和查记录。在用药计划里选「仅 APP」，药品可以继续放在原包装里。</p>
     <h3>一家人能共用一个药箱吗？</h3>
-    <p>最多 6 位家人可以共用一个家庭药箱。每个人有自己的用药计划，添加药品时可以按批次区分余量和有效期。</p>
+    <p>最多 6 位家人可以共用一个家庭药箱。每个人有自己的用药计划，同一种药的不同批次可以分别记录余量和有效期。</p>
     <h3>记不清早上有没有吃药，怎么办？</h3>
     <p>打开「记录」，选今天的日期，查看打卡时间。没有记录也可能是忘了打卡。先核对实际用药情况，再决定下一步。</p>
     <h3>刚才点错了，能撤回吗？</h3>
@@ -189,7 +189,7 @@
     <h3>锁屏上能隐藏药名吗？</h3>
     <p>可以。在「设置 → 提醒与角标」中隐藏药名，锁屏上仍会显示用药提醒。</p>
     <h3>为什么打卡后还在等待确认？</h3>
-    <p>配合药盒时，先在手机上打卡会保留时间。按药盒确认键或在卡片上确认完成后，才会计入记录并扣减库存。</p>
+    <p>配合药盒时，先在手机上打卡会保留时间。按药盒确认键或在卡片上确认后，记录和库存会更新。如果是误打卡，请及时撤回。跨日且可操作时段结束后，App 可能按已保存的打卡时间自动记入记录并扣减库存。</p>
     <h3>分好药后，库存为什么没有减少？</h3>
     <p>药格里的药也算在家庭库存里。分药只记录放在哪一格，实际用药打卡完成后才扣减。</p>
     <h3>换药盒后，原来的计划还在吗？</h3>
@@ -209,7 +209,7 @@
 <!-- ========== 繁體中文 ========== -->
 
 <div id="zh-Hant" lang="zh-Hant">
-    <p class="update-date">JianjiBox 0.6.10</p>
+    <p class="update-date">JianjiBox 0.6.21</p>
     <div class="toc"><h2>目錄</h2>
     <a href="#t1">1. 第一次設定提醒</a>
     <a href="#t2">2. 藥品、批次和庫存</a>
@@ -316,7 +316,7 @@
 
     <div class="card" id="t10"><h2>10. 備份、換手機和重置</h2>
     <h3>備份與還原</h3>
-    <p>請由家庭管理員在「設定」→「資料安全」中匯出備份。可以在「iCloud」中設定備份，或在「本地資料備份」中匯出檔案。使用加密備份時請保管好密碼。</p>
+    <p>家庭管理員可在「設定」→「資料安全」→「本機資料備份」匯出加密檔案。還原需要相同的鑰匙圈密鑰，換機前請在新手機驗證。可在「舊版 iCloud 備份」取回或刪除舊檔。新版本不再自動備份，請定期手動匯出。</p>
     <div class="warn">匯入備份會替換目前手機上的資料。匯入前先備份，核對備份日期和內容。恢復後，請檢查手機上的計畫和實體藥盒的安排是否一致。</div>
     <h3>換手機使用藥盒</h3>
     <p>同一台藥盒一次只能綁定一部手機。在原手機備份資料，開啟藥盒詳情，選擇「重置並解除綁定」。在新手機還原備份後，重新新增藥盒，並為需要藥盒提醒的用藥選擇位置。</p>
@@ -325,7 +325,7 @@
     <p>若清單中還留有舊裝置，開啟詳情，展開「已手動重置或無法連線？」，選擇「僅從本機移除」。關聯的用藥改為僅 App 提醒，用藥記錄和庫存保留。離線移除無法清除盒內原有排期，藥盒仍可能響鈴。</p></div>
 
     <div class="card" id="t11"><h2>11. 常見問題</h2>
-    <h3>需要購買實體藥盒嗎？</h3>
+    <h3>沒有實體藥盒，也能用嗎？</h3>
     <p>只用 iPhone 就能設定提醒、打卡和查紀錄。在用藥計畫裡選「僅 APP」，藥品可以繼續放在原包裝裡。</p>
     <h3>一家人能共用一個藥箱嗎？</h3>
     <p>最多 6 位家人可以共用一個家庭藥箱。每個人有自己的用藥計畫，新增藥品時可以依批次區分餘量和有效期。</p>
@@ -344,7 +344,7 @@
     <h3>鎖定畫面能隱藏藥名嗎？</h3>
     <p>可以。在「設定 → 提醒與角標」中隱藏藥名，鎖定畫面上仍會顯示用藥提醒。</p>
     <h3>為什麼打卡後還在等待確認？</h3>
-    <p>搭配藥盒時，先在手機上打卡會保留時間。按藥盒確認鍵或在卡片上確認完成後，才會計入紀錄並扣減庫存。</p>
+    <p>搭配藥盒時，先在手機上打卡會保留時間。按藥盒確認鍵或在卡片上確認後，紀錄和庫存會更新。若誤按打卡，請及時撤回。跨日且可操作時段結束後，App 可能依已儲存的打卡時間自動記入紀錄並扣減庫存。</p>
     <h3>分好藥後，庫存為什麼沒有減少？</h3>
     <p>藥格裡的藥也算在家庭庫存裡。分藥只記錄放在哪一格，實際用藥打卡完成後才扣減。</p>
     <h3>換藥盒後，原來的計畫還在嗎？</h3>
@@ -364,7 +364,7 @@
 <!-- ========== English ========== -->
 
 <div id="en" lang="en" hidden>
-    <p class="update-date">JianjiBox 0.6.10</p>
+    <p class="update-date">JianjiBox 0.6.21</p>
     <div class="toc"><h2>Contents</h2>
     <a href="#e1">1. Set up your first reminder</a>
     <a href="#e2">2. Medications, batches and stock</a>
@@ -471,7 +471,7 @@
 
     <div class="card" id="e10"><h2>10. Backups, new phones and resets</h2>
     <h3>Back up and restore</h3>
-    <p>The family administrator can export a backup under Settings → Data Security. Set up backups under iCloud or export a file through Local Data Backup. Keep the password for an encrypted backup.</p>
+    <p>The family administrator can export encrypted files under Settings → Data Security → Local Backup. Restoring requires the same Keychain key. Verify the backup on the new phone first. Use Previous iCloud backups to retrieve or delete older files. Automatic backups have stopped, so export regularly.</p>
     <div class="warn">Importing replaces the current phone’s data. Make a backup first and check the date and contents of the file. After restoring, compare your plans with the box’s schedule.</div>
     <h3>Move to a new phone</h3>
     <p>A box pairs with one phone at a time. Back up the old phone’s data. Open the box details and choose Reset and unpair. Restore your backup on the new phone, add the box again and assign slots to the medications that need them.</p>
@@ -499,7 +499,7 @@
     <h3>Can I hide medication names on the lock screen?</h3>
     <p>Yes. Hide medication names under Settings → Reminders &amp; Badges. Reminders still appear on the lock screen.</p>
     <h3>Why is my entry awaiting confirmation?</h3>
-    <p>The app saves the time of your tap. Press the box button or confirm on the card to finish the entry and update stock.</p>
+    <p>The app saves the time of your tap. Press the box button or confirm on the card to finish the entry and update stock. Undo accidental taps promptly. Once the day and the check-in window have both ended, the app may automatically use the saved time to complete the entry and deduct stock.</p>
     <h3>Why is stock unchanged after filling the box?</h3>
     <p>Household stock includes the pills in the box. Filling it records their location. Stock decreases when you finish logging a dose.</p>
     <h3>What happens to my plan when I replace the box?</h3>
@@ -519,7 +519,7 @@
 <!-- ========== 日本語 ========== -->
 
 <div id="ja" lang="ja" hidden>
-    <p class="update-date">JianjiBox 0.6.10</p>
+    <p class="update-date">JianjiBox 0.6.21</p>
     <div class="toc"><h2>目次</h2>
     <a href="#j1">1. 最初の通知を設定する</a>
     <a href="#j2">2. 薬とロットの管理</a>
@@ -626,7 +626,7 @@
 
     <div class="card" id="j10"><h2>10. バックアップと機種変更</h2>
     <h3>バックアップと復元</h3>
-    <p>家族の管理者が「設定」→「データセキュリティ」からバックアップを書き出せます。「iCloud」でバックアップを設定するか、「ローカルバックアップ」でファイルを書き出します。暗号化した場合はパスワードを保管してください。</p>
+    <p>家族の管理者は「設定」→「データセキュリティ」→「ローカルバックアップ」から暗号化ファイルを書き出せます。復元には同じキーチェーンの鍵が必要です。新端末で事前に確認してください。「旧バージョンのiCloudバックアップ」で以前のファイルを取得・削除できます。自動バックアップは終了したため、定期的に書き出してください。</p>
     <div class="warn">読み込むとスマートフォンのデータが置き換わります。先にバックアップを取り、ファイルの日付と内容を確認してください。復元後はプランと機器の予定を照合してください。</div>
     <h3>新しいスマートフォンで使う</h3>
     <p>ピルボックス1台に登録できるスマートフォンは1台です。元の端末でバックアップを取り、機器の詳細で「初期化して登録を解除」を選びます。新しい端末で復元し、機器を追加して、通知が必要な薬に区画を割り当てます。</p>
@@ -638,13 +638,13 @@
     <h3>ピルボックスは必要ですか？</h3>
     <p>iPhoneだけで通知、記録、確認ができます。計画で「アプリのみ」を選び、薬は元の包装で保管できます。</p>
     <h3>家族で薬箱を共有できますか？</h3>
-    <p>最大6人で薬箱を共有し、一人ずつ服薬計画を設定できます。残量と使用期限はロットごとに管理できます。</p>
+    <p>最大6人で薬箱を共有し、一人ずつ薬を飲む予定を設定できます。残量と使用期限はロットごとに管理できます。</p>
     <h3>朝の薬を飲んだか思い出せないときは？</h3>
     <p>「記録」で今日の日付を選び、時刻を確認します。記録を忘れた可能性もあるので、まず実際に飲んだか確認しましょう。</p>
     <h3>間違えて記録したら取り消せますか？</h3>
     <p>アプリのみの場合は記録に取り消しがあるか確認します。薬箱と併用する場合は確認待ちの間だけ取り消せます。</p>
     <h3>会議中に通知が来たら？</h3>
-    <p>「あとで通知」を選ぶと15分後に再通知します。1回の服薬につき2回までです。</p>
+    <p>「あとで通知」を選ぶと15分後に再通知します。同じ予定で再通知できるのは2回までです。</p>
     <h3>外出先でも両親の記録を見られますか？</h3>
     <p>スマホと薬箱をペアリングして遠隔同期をオンにします。両方がオンラインなら、両親が確認ボタンを押した記録を見られます。</p>
     <h3>ネットが切れても薬箱は光りますか？</h3>
@@ -652,11 +652,11 @@
     <h3>どの薬も事前に仕分けできますか？</h3>
     <p>まず保管方法を確認してください。元の包装や特別な保管が必要な薬には「アプリのみ」を選べます。</p>
     <h3>ロック画面で薬名を隠せますか？</h3>
-    <p>「設定 → 通知とバッジ」で薬名を非表示にしても、ロック画面に服薬通知は表示されます。</p>
+    <p>「設定 → 通知とバッジ」で薬名を非表示にしても、ロック画面に薬を飲む時間のお知らせは表示されます。</p>
     <h3>記録したのに確認待ちなのはなぜですか？</h3>
-    <p>スマホで記録した時刻は保存されます。薬箱の確認ボタンを押すか、カードで完了を確認すると、履歴に追加され在庫が減ります。</p>
+    <p>スマホで記録した時刻は保存されます。薬箱の確認ボタンを押すか、カードで完了を確認すると、履歴に追加され在庫が減ります。誤って記録した場合は早めに取り消してください。日付が変わり、操作できる時間が過ぎると、保存した時刻で自動的に履歴に追加され、在庫が減る場合があります。</p>
     <h3>薬を仕分けても在庫が減らないのはなぜですか？</h3>
-    <p>薬箱の中の薬も家庭の在庫に含まれます。仕分けでは置き場所を記録し、服薬記録が完了すると在庫が減ります。</p>
+    <p>薬箱の中の薬も家庭の在庫に含まれます。仕分けでは置き場所を記録し、薬を飲んだことを記録すると在庫が減ります。</p>
     <h3>薬箱を交換しても計画は残りますか？</h3>
     <p>ペアリングを解除すると、履歴は残り、通知はアプリのみになります。新しい薬箱を登録し、区画を割り当て直して薬と時刻を確認してから同期します。</p>
     <h3>スマートフォンに通知が届きません</h3>

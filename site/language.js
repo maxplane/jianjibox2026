@@ -31,7 +31,7 @@ function loadDictionary() {
   if (locale === 'zh-Hans' || dictionaryPending || typeof translations !== 'undefined') return;
   dictionaryPending = true;
   const script = document.createElement('script');
-  script.src = '/site/strings.js?v=22';
+  script.src = '/site/strings.js?v=23';
   script.onload = () => {
     dictionaryPending = false;
     if (locale !== 'zh-Hans') applyLanguage();
